@@ -44,14 +44,15 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,12,11,.94);
 #open-directory:focus-visible{outline:2px solid #f4daa2;outline-offset:3px}
 #open-directory:active{filter:brightness(.91)}
 body.directory-open{overflow:hidden}
-.directory-open .directory-backdrop{position:fixed;z-index:34;top:0;bottom:0;left:0;right:0;background:#060504b5}
 #directory:not([open]){display:none}
-#directory{position:fixed;z-index:35;inset:auto 0 0;width:100%;max-width:100%;max-height:90vh;max-height:90dvh;
-  margin:0 auto;padding:0;overflow:auto;overscroll-behavior:contain;color:#ecdebf;
+#directory{position:fixed;z-index:35;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  display:flex;align-items:flex-end;justify-content:center;margin:0;padding:0;border:0;overflow:hidden;
+  background:#060504b5;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#ecdebf}
+#directory::backdrop{background:transparent}
+.directory-inner{width:100%;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;
+  padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px));
   border:1px solid #675037;border-bottom:0;border-radius:22px 22px 0 0;
   background:linear-gradient(155deg,#261e15,#15120e 60%);box-shadow:0 8px 48px #0007}
-#directory::backdrop{background:#060504b5;backdrop-filter:blur(4px)}
-.directory-inner{padding:16px 18px calc(12px + env(safe-area-inset-bottom,0px))}
 .directory-head{display:flex;align-items:center;gap:12px;margin-bottom:15px}
 .directory-head h2{font:700 21px/1.5 "Noto Serif SC",serif;letter-spacing:.08em;margin:0 auto 0 0}
 #directory #close-directory{width:40px;height:40px;margin-right:-7px;border-radius:50%;color:#dcc9aa}
@@ -67,22 +68,23 @@ body.directory-open{overflow:hidden}
 .destination[aria-controls="age-nas"]{grid-column:span 2}
 .destination span{font:700 16px/1.4 "Noto Serif SC",serif;letter-spacing:.04em;color:#eadbc0}
 .destination small{font-size:11.5px;color:#bdae97;font-variant-numeric:tabular-nums}
-#directory #other-index .destination:not([hidden]){flex-direction:row;gap:12px;width:100%;margin-top:14px;
-  padding:12px 16px;min-height:54px}
-#other-index span{margin-right:auto}
+#whisky-index:not([hidden]) + #other-index:not([hidden]){
+  margin-top:16px;padding-top:16px;border-top:1px solid #cdab7059}
+#directory #other-index .destination:not([hidden]){flex-direction:row;gap:12px;width:100%;
+  padding:12px 16px;min-height:54px;background:#19372f;border-color:#587968}
+#other-index span{margin-right:auto;color:#f1e7cd}
+#other-index small{color:#bfd4c5}
+#directory #other-index .destination[aria-current]{background:#24473d;border-color:#d7ac62}
 #other-index button::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
 #directory .destination[aria-current]{border-color:#d7ac62;background:#cda45e21}
 .destination[aria-current] span,.destination[aria-current] small{color:#f2cc87}
 .destination[aria-current]::before{content:"";position:absolute;top:7px;right:7px;
   width:5px;height:5px;transform:rotate(45deg);background:#dfb66f}
 #directory-empty{font-size:14px;color:#c9b699}
-.directory-links{display:flex;align-items:center;margin-top:16px;border-top:1px solid #cdab7038;padding-top:6px}
-#directory .directory-links button{flex:1;min-height:44px;font-size:14px}
-.directory-links::before{content:"";height:16px;width:1px;background:#cdab7038;order:1}
-#to-guide{order:2}
 @media(hover:hover){
   #open-directory:hover{background:#f8dfa7}
   #directory button:not([hidden]):hover{color:#ffe0a4;background:#cda45e1f}
+  #directory #other-index button:not([hidden]):hover{background:#285044}
 }
 @media(max-width:360px){
   #q{padding:8px 11px;font-size:13px}
@@ -92,8 +94,8 @@ body.directory-open{overflow:hidden}
   .destination span{font-size:14px}
 }
 @media(min-width:600px){
-  #directory{inset:0;margin:auto;max-width:460px;border:1px solid #675037;border-radius:20px}
-  .directory-inner{padding:20px 24px 14px}
+  #directory{align-items:center}
+  .directory-inner{max-width:460px;padding:20px 24px 22px;border-bottom:1px solid #675037;border-radius:20px}
 }
 @keyframes catalog-in{from{opacity:0}to{opacity:1}}
 @keyframes directory-light{
@@ -105,7 +107,7 @@ body.directory-open{overflow:hidden}
   .exploring .brandline,.exploring #q{animation:catalog-in .24s ease-out .04s backwards}
   .exploring .chips{animation:catalog-in .24s ease-out .09s backwards}
   .exploring #catalog main{animation:catalog-in .3s ease-out .14s backwards}
-  #directory[open]{animation:arrive .16s ease-out}
+  #directory[open] .directory-inner{animation:arrive .16s ease-out}
 }
 
 /* ---------- welcome ---------- */

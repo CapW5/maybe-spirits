@@ -72,6 +72,7 @@
 
   const header = document.querySelector('header');
   const directory = document.querySelector('#directory');
+  const directoryPanel = directory.querySelector('.directory-inner');
   const opener = document.querySelector('#open-directory');
   const resetFilters = directory.querySelector('#reset-directory');
   const guide = document.querySelector('#guide-title');
@@ -130,6 +131,7 @@
       current.link.setAttribute('aria-current', 'location');
     }
     directory.querySelector('#whisky-index').hidden = !whiskyCount;
+    directory.querySelector('#other-index').hidden = total === whiskyCount;
     directory.querySelector('#whisky-count').textContent = whiskyCount + ' 款';
     directory.querySelector('#directory-empty').hidden = !!total;
     resetFilters.hidden = !filtering;
@@ -143,7 +145,7 @@
       directory.setAttribute('open', '');
       directory.querySelector('#close-directory').focus({preventScroll: true});
     }
-    directory.scrollTop = 0;
+    directoryPanel.scrollTop = 0;
     document.body.classList.add('directory-open');
   });
   directory.addEventListener('cancel', event => {
@@ -151,10 +153,6 @@
     closeDirectory();
   });
   if (!nativeDialog) {
-    const backdrop = document.createElement('div');
-    backdrop.className = 'directory-backdrop';
-    directory.before(backdrop);
-    backdrop.addEventListener('click', closeDirectory);
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && directory.hasAttribute('open')) {
         event.preventDefault();
@@ -162,8 +160,14 @@
       }
     });
   }
+  // The dialog fills the viewport. A drag starting inside the panel isn't a backdrop tap.
+  let startedInside = false;
+  directory.addEventListener('pointerdown', event => {
+    startedInside = directoryPanel.contains(event.target);
+  });
   directory.addEventListener('click', event => {
-    if (event.target === directory) closeDirectory();
+    if (event.target === directory && !startedInside) closeDirectory();
+    startedInside = false;
   });
   directory.querySelector('#close-directory').addEventListener('click', closeDirectory);
   function clearFilters() {
@@ -175,15 +179,6 @@
     clearFilters();
     updateDirectory();
     directory.querySelector('#close-directory').focus();
-  });
-  directory.querySelector('#to-top').addEventListener('click', () => {
-    closeDirectory();
-    brand.focus({preventScroll: true});
-    window.scrollTo({top: 0, behavior: 'instant'});
-  });
-  directory.querySelector('#to-guide').addEventListener('click', () => {
-    closeDirectory();
-    jumpTo(guide);
   });
 
   function showCatalog(visible) {

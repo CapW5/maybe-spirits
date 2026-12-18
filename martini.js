@@ -43,11 +43,11 @@
         <svg viewBox="-9 -9 18 18" aria-hidden="true"><use href="#martini-flake"/></svg>去吐槽
       </button>
       <a id="martini-hyaloria" href="https://api.hyaloria.cn/" target="_blank" rel="noopener noreferrer"
-         aria-label="去Hyaloria（在新标签页打开）">
+         aria-label="去找 Steve（在新标签页打开）">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 15 15 5M6 5h9v9"/>
-        </svg>去Hyaloria
+        </svg>去找 Steve
       </a>
     </div>`;
   header.after(stage);
