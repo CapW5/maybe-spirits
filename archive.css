@@ -26,7 +26,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,12,11,.94);
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid #2e2a24;background:transparent;color:#a89e8e;
   padding:5px 13px;border-radius:999px;font-size:12.5px;font-family:inherit;cursor:pointer;white-space:nowrap}
-.chip[aria-pressed="true"]{background:#c9a86a;border-color:#c9a86a;color:#1a1610;font-weight:700}
+.chip[aria-pressed="true"]{background:#382b1b;border-color:#a5834d;color:#f0d195;font-weight:700}
 
 /* ---------- catalog directory ---------- */
 #open-directory,#directory button{
@@ -36,8 +36,13 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,12,11,.94);
 #open-directory svg,#directory svg{
   width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round
 }
-#open-directory{flex:none;min-height:40px;border-radius:24px;font-size:14px;padding:0 16px;
-  border:1px solid #866a40;background:#c9a86a12;letter-spacing:.06em}
+#open-directory{flex:none;min-height:44px;border-radius:24px;padding:0 17px;white-space:nowrap;
+  font-size:15px;font-weight:700;letter-spacing:.05em;color:#24180a;
+  border:1px solid #f3d79d;background:linear-gradient(115deg,#f4daa2,#dab16c);
+  box-shadow:0 2px 14px #dba05424}
+#open-directory svg{width:18px;height:18px;stroke-width:2}
+#open-directory:focus-visible{outline:2px solid #f4daa2;outline-offset:3px}
+#open-directory:active{filter:brightness(.91)}
 body.directory-open{overflow:hidden}
 .directory-open .directory-backdrop{position:fixed;z-index:34;top:0;bottom:0;left:0;right:0;background:#060504b5}
 #directory:not([open]){display:none}
@@ -76,11 +81,12 @@ body.directory-open{overflow:hidden}
 .directory-links::before{content:"";height:16px;width:1px;background:#cdab7038;order:1}
 #to-guide{order:2}
 @media(hover:hover){
-  #open-directory:hover,#directory button:not([hidden]):hover{color:#ffe0a4;background:#cda45e1f}
+  #open-directory:hover{background:#f8dfa7}
+  #directory button:not([hidden]):hover{color:#ffe0a4;background:#cda45e1f}
 }
 @media(max-width:360px){
   #q{padding:8px 11px;font-size:13px}
-  #open-directory{padding:0 12px;gap:5px}
+  #open-directory{padding:0 12px;gap:5px;font-size:14px}
   #ages{gap:6px}
   .directory-inner{padding-left:14px;padding-right:14px}
   .destination span{font-size:14px}
@@ -89,7 +95,16 @@ body.directory-open{overflow:hidden}
   #directory{inset:0;margin:auto;max-width:460px;border:1px solid #675037;border-radius:20px}
   .directory-inner{padding:20px 24px 14px}
 }
+@keyframes catalog-in{from{opacity:0}to{opacity:1}}
+@keyframes directory-light{
+  from{opacity:.6}
+  30%{opacity:1;box-shadow:0 0 0 3px #edc37638,0 2px 20px #dba05455}
+}
 @media(prefers-reduced-motion:no-preference){
+  .exploring #open-directory{animation:directory-light .66s ease-out}
+  .exploring .brandline,.exploring #q{animation:catalog-in .24s ease-out .04s backwards}
+  .exploring .chips{animation:catalog-in .24s ease-out .09s backwards}
+  .exploring #catalog main{animation:catalog-in .3s ease-out .14s backwards}
   #directory[open]{animation:arrive .16s ease-out}
 }
 

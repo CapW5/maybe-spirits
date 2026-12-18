@@ -193,7 +193,7 @@
       document.querySelector('#hide-tools').click();
     }
     window.scrollTo({top: 0, behavior: 'instant'});
-    (visible ? brand : explore).focus({preventScroll: true});
+    (visible ? opener : explore).focus({preventScroll: true});
     document.dispatchEvent(new Event('catalogchange'));
   }
   explore.addEventListener('click', event => {
