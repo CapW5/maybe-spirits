@@ -1,11 +1,11 @@
-/* Small brass-rimmed coupe and a frosted invitation, above the reading area. */
+/* Small brass-rimmed coupe and frosted menu above the reading area. */
 .martini-stage {
   position:fixed; z-index:22; pointer-events:none; overflow:hidden;
   inset:calc(env(safe-area-inset-top,0px) + 6px) calc(env(safe-area-inset-right,0px) + 6px)
     calc(env(safe-area-inset-bottom,0px) + 6px) calc(env(safe-area-inset-left,0px) + 6px);
 }
-.martini-stage button {
-  position:absolute; top:0; left:0; margin:0; padding:0; display:grid; place-items:center;
+.martini-stage button, .martini-stage a {
+  margin:0; padding:0; display:grid; place-items:center; text-decoration:none;
   pointer-events:auto; cursor:pointer; font:inherit; color:#fff4d5;
   -webkit-tap-highlight-color:transparent; -webkit-touch-callout:none;
   -webkit-user-select:none; user-select:none; appearance:none;
@@ -13,9 +13,10 @@
   -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
   box-shadow:0 3px 9px #0005, inset 0 1px 2px #fff4ce35;
 }
-.martini-stage button:focus-visible { outline:2px solid #ffe4af; outline-offset:2px }
+.martini-stage :focus-visible { outline:2px solid #ffe4af; outline-offset:2px }
 .martini-stage svg { display:block; pointer-events:none }
 #martini-trigger {
+  position:absolute; top:0; left:0;
   width:46px; height:46px; border-radius:50%; touch-action:none;
   background:radial-gradient(circle at 28% 0%,#604629de,#22170ee6 69%,#40301eec);
 }
@@ -24,11 +25,14 @@
 }
 #martini-trigger.moving { cursor:grabbing; opacity:.92 }
 #martini-trigger svg { width:36px; height:36px; transform-origin:50% 86% }
-#martini-go {
-  display:flex; align-items:center; justify-content:center; gap:7px;
-  min-height:44px; padding:0 17px; border-radius:26px;
+#martini-actions {
+  position:absolute; top:0; left:0; display:grid; gap:8px; width:max-content; pointer-events:auto;
+}
+#martini-actions > * {
+  display:flex; align-items:center; gap:7px;
+  min-height:44px; padding:0 15px; border-radius:26px;
   white-space:nowrap; touch-action:manipulation;
-  font-size:.9375rem; line-height:1.4; font-weight:600; letter-spacing:.06em;
+  font-size:.9rem; line-height:1.4; font-weight:600; letter-spacing:.02em;
   text-shadow:0 1px 3px #1d1008;
   background:
     radial-gradient(ellipse at 86% 118%,#efbc724a,transparent 64%),
@@ -36,11 +40,11 @@
     #21170d95;
   -webkit-backdrop-filter:blur(14px) saturate(1.6); backdrop-filter:blur(14px) saturate(1.6);
 }
-#martini-go svg { width:18px; height:18px; color:#ffe0a7 }
+#martini-actions svg { width:18px; height:18px; color:#ffe0a7 }
 @media (hover:hover) {
-  .martini-stage button:hover { filter:brightness(1.14) }
+  .martini-stage button:hover, .martini-stage a:hover { filter:brightness(1.14) }
 }
-.martini-stage button:active { filter:brightness(.9) }
+.martini-stage button:active, .martini-stage a:active { filter:brightness(.9) }
 .martini-snow {
   position:absolute; top:0; left:0; pointer-events:none;
   width:144px; height:144px; color:#fff5db; display:none;
@@ -66,7 +70,7 @@
 }
 @media (prefers-reduced-motion:no-preference) {
   #martini-trigger[aria-expanded=true] svg { animation:martini-toast .55s ease-out }
-  #martini-go:not([hidden]) { animation:martini-bloom .25s .06s ease-out backwards }
+  #martini-actions:not([hidden]) { animation:martini-bloom .25s .06s ease-out backwards }
   #martini-trigger[aria-expanded=true] + .martini-snow { display:block }
   .martini-snow use { animation:martini-flurry .78s ease-out both }
   .martini-snow use:nth-child(even) { animation-delay:.1s }

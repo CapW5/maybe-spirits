@@ -3,12 +3,11 @@
 
   const catalog = document.getElementById('catalog');
   const header = catalog.querySelector('header');
-  const loria = catalog.querySelector('.loria-float');
   const stage = document.createElement('div');
   stage.className = 'martini-stage';
   stage.innerHTML = `
-    <button id="martini-trigger" type="button" aria-expanded="false" aria-controls="martini-go"
-      aria-label="留言墙，轻触展开，拖动可换位置" title="留言墙 · 可拖动">
+    <button id="martini-trigger" type="button" aria-expanded="false" aria-controls="martini-actions"
+      aria-label="酒杯菜单，轻触展开，拖动可换位置" title="酒杯菜单 · 可拖动">
       <svg viewBox="0 0 40 40" aria-hidden="true">
         <defs>
           <linearGradient id="martini-amber" x2=".7" y2="1">
@@ -39,12 +38,21 @@
         <use href="#martini-star" x="15" y="90"/><use href="#martini-star" x="18" y="51"/>
       </svg>
     </div>
-    <button type="button" id="martini-go" aria-haspopup="dialog" aria-controls="guestbook" hidden>
-      <svg viewBox="-9 -9 18 18" aria-hidden="true"><use href="#martini-flake"/></svg>去吐槽
-    </button>`;
+    <div id="martini-actions" role="group" aria-label="酒杯菜单" hidden>
+      <button type="button" id="martini-go" aria-haspopup="dialog" aria-controls="guestbook">
+        <svg viewBox="-9 -9 18 18" aria-hidden="true"><use href="#martini-flake"/></svg>去吐槽
+      </button>
+      <a id="martini-hyaloria" href="https://api.hyaloria.cn/" target="_blank" rel="noopener noreferrer"
+         aria-label="去Hyaloria（在新标签页打开）">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 15 15 5M6 5h9v9"/>
+        </svg>去Hyaloria
+      </a>
+    </div>`;
   header.after(stage);
   const trigger = stage.querySelector('#martini-trigger');
-  const invite = stage.querySelector('#martini-go');
+  const actions = stage.querySelector('#martini-actions');
   const snow = stage.querySelector('.martini-snow');
   const key = 'maybe.martini.position';
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -54,19 +62,16 @@
     if (p && Number.isFinite(p.x) && Number.isFinite(p.y)) saved = p;
   } catch { /* The web view may have disabled storage. */ }
 
-  // Keep the sticky search bar, both floating controls and the visible keyboard clear.
+  // Keep the glass below the sticky search bar and above the on-screen keyboard.
   function bounds() {
     const area = stage.getBoundingClientRect();
     const view = window.visualViewport;
     const left = Math.max(area.left, view ? view.offsetLeft : 0);
     const right = Math.min(area.right, view ? view.offsetLeft + view.width : innerWidth);
     const bottom = Math.min(area.bottom, view ? view.offsetTop + view.height : innerHeight);
-    const top = clamp(header.getBoundingClientRect().bottom + 5,
-      Math.max(area.top, view ? view.offsetTop : 0), bottom - trigger.offsetHeight);
-    const other = loria.getBoundingClientRect();
-    const clear = (x, y, w, h) => x + w <= other.left - 16 || x >= other.right + 8 ||
-      y + h <= other.top - 12 || y >= other.bottom + 12;
-    return {area, left, top, right, bottom, other, clear};
+    const viewTop = Math.max(area.top, view ? view.offsetTop : 0);
+    const top = clamp(header.getBoundingClientRect().bottom + 5, viewTop, bottom - trigger.offsetHeight);
+    return {area, left, top, right, bottom, viewTop};
   }
 
   function position(element, x, y, area) {
@@ -76,58 +81,59 @@
 
   function place(point) {
     if (!stage.clientHeight) return;
-    const {area, left, top, right, bottom, other, clear} = bounds();
+    const {area, left, top, right, bottom, viewTop} = bounds();
     const size = trigger.offsetWidth;
     const width = right - left - size, height = bottom - top - size;
     const x = clamp(point ? point.x : saved ? left + saved.x * width : right - size - 10, left, right - size);
-    let y = clamp(point ? point.y : saved ? top + saved.y * height : bottom - size - 52, top, bottom - size);
-    if (!clear(x, y, size, size)) {
-      const above = other.top - size - 12, below = other.bottom + 12;
-      y = above >= top && (below + size > bottom || y - above <= below - y) ? above : below;
-      y = clamp(y, top, bottom - size);
-    }
+    const y = clamp(point ? point.y : saved ? top + saved.y * height : bottom - size - 52, top, bottom - size);
     position(trigger, x, y, area);
     if (point) return {x:(x - left) / Math.max(width, 1), y:(y - top) / Math.max(height, 1)};
-    if (invite.hidden) return;
+    if (actions.hidden) return;
 
     position(snow, x + size / 2 - 72, y + size / 2 - 72, area);
-    const w = invite.offsetWidth, h = invite.offsetHeight;
-    const leftward = x + size / 2 > (left + right) / 2;
-    const sides = [x - w - 10, x + size + 10];
-    if (!leftward) sides.reverse();
-    const middle = clamp(x + (size - w) / 2, left, right - w);
-    const options = [
-      ...sides.map(a => [a, y + (size - h) / 2]),
-      [middle, y - h - 10], [middle, y + size + 10]
-    ].filter(([a, b]) => a >= left && a + w <= right && b >= top && b + h <= bottom);
-    const [a, b] = options.find(([a, b]) => clear(a, b, w, h)) || options[0] || [middle, top];
-    invite.style.transformOrigin = a + w < x ? 'right' : a > x ? 'left' : 'center';
-    position(invite, a, b, area);
+    // Open towards the roomier side. On narrow screens stack above or below the glass.
+    const w = actions.offsetWidth, h = actions.offsetHeight, gap = 10;
+    const before = x - left, after = right - x - size;
+    if (Math.max(before, after) >= w + gap) {
+      const a = before > after ? x - w - gap : x + size + gap;
+      const b = clamp(y + (size - h) / 2, Math.max(viewTop, Math.min(top, bottom - h)), bottom - h);
+      actions.style.transformOrigin = before > after ? 'right' : 'left';
+      position(actions, a, b, area);
+    } else {
+      const above = y - top > bottom - y - size || y + size + gap + h > bottom;
+      const a = clamp(x + (size - w) / 2, left, right - w);
+      const b = clamp(above ? y - h - gap : y + size + gap, viewTop, bottom - h);
+      actions.style.transformOrigin = above ? 'bottom' : 'top';
+      position(actions, a, b, area);
+    }
   }
 
   function expand(open) {
     trigger.setAttribute('aria-expanded', String(open));
-    invite.hidden = !open;
+    actions.hidden = !open;
     if (open) place();
   }
   trigger.addEventListener('click', e => {
-    if (!moved || !e.detail) expand(invite.hidden);
+    if (!moved || !e.detail) expand(actions.hidden);
   });
-  invite.addEventListener('click', () => {
+  function closeActions() {
     expand(false);
     trigger.focus({preventScroll:true});
+  }
+  stage.querySelector('#martini-hyaloria').addEventListener('click', closeActions);
+  stage.querySelector('#martini-go').addEventListener('click', () => {
+    closeActions();
     document.dispatchEvent(new CustomEvent('maybe:guestbook'));
   });
   const dismiss = e => {
-    if (!invite.hidden && !stage.contains(e.target)) expand(false);
+    if (!actions.hidden && !stage.contains(e.target)) expand(false);
   };
   document.addEventListener('pointerdown', dismiss);
   document.addEventListener('focusin', dismiss);
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !invite.hidden) {
+    if (e.key === 'Escape' && !actions.hidden) {
       e.preventDefault();
-      expand(false);
-      trigger.focus({preventScroll:true});
+      closeActions();
     }
   }, true);
 
@@ -175,6 +181,5 @@
   window.visualViewport?.addEventListener('resize', fit);
   window.visualViewport?.addEventListener('scroll', fit);
   if (window.ResizeObserver) new ResizeObserver(fit).observe(header);
-  new MutationObserver(fit).observe(loria, {attributes:true, attributeFilter:['class','style']});
   fit();
 })();
