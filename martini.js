@@ -42,7 +42,7 @@
       <button type="button" id="martini-go" aria-haspopup="dialog" aria-controls="guestbook">
         <svg viewBox="-9 -9 18 18" aria-hidden="true"><use href="#martini-flake"/></svg>去吐槽
       </button>
-      <a id="martini-hyaloria" href="https://api.hyaloria.cn/" target="_blank" rel="noopener noreferrer"
+      <a id="martini-hyaloria" href="https://capw5.github.io/hyaloria-home/" target="_blank" rel="noopener noreferrer"
          aria-label="去找 Steve（在新标签页打开）">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
