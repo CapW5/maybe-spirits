@@ -1,0 +1,116 @@
+body.gb-open {overflow:hidden}
+#guestbook:not([open]),#guestbook [hidden] {display:none!important}
+#guestbook {
+  --rim:#e4bd772f; --foil:#f1cf92; --muted:#c0b098;
+  position:fixed; inset:0; z-index:80; margin:0; padding:0; border:0;
+  width:100%; height:100%; max-width:none; max-height:none;
+  color:#f8edda; background:#08060399; overflow:hidden;
+  -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px);
+  color-scheme:dark; text-align:left;
+}
+#guestbook[open] {display:flex; align-items:flex-end; justify-content:center}
+#guestbook::backdrop {background:transparent}
+.gb-sheet {
+  display:flex; flex-direction:column; width:100%; max-width:540px;
+  height:min(80vh,700px); height:min(80dvh,700px); max-height:100%;
+  background:radial-gradient(ellipse 100% 64% at 42% 0,#39281980,transparent),
+             linear-gradient(118deg,#1e1813,#151210 55%,#1c1712);
+  border:1px solid #e8c17e60; border-bottom:none; border-radius:24px 24px 0 0;
+  box-shadow:0 -10px 60px #0005,inset 0 1px #fff1cf1a;
+  padding:0 19px env(safe-area-inset-bottom,0px);
+}
+#guestbook button {
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  border:0; background:transparent; color:var(--foil); font:inherit;
+  margin:0; padding:0; min-height:36px; font-size:13px;
+  cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+#guestbook button:disabled {opacity:.52; cursor:default}
+#guestbook button:focus-visible,#gb-scroll:focus-visible {outline:2px solid var(--foil); outline-offset:-2px}
+#guestbook button:active {filter:brightness(.8)}
+.gb-head,.gb-actions,#gb-replying,.gb-meta,.gb-options {display:flex; align-items:center}
+.gb-head {flex:none; padding:12px 0; border-bottom:1px solid var(--rim); gap:4px}
+.gb-head img {width:76px; object-fit:contain}
+#gb-title {
+  margin:0 auto 0 8px; padding-left:13px; border-left:1px solid #e4bd7759;
+  color:#fae9ce; font:600 19px/1.2 'Noto Serif SC','Songti SC',serif; letter-spacing:.09em;
+}
+#guestbook .gb-head button {width:40px; height:40px; border-radius:50%}
+.gb-head svg {width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round}
+#guestbook #gb-close {background:#f4d89c0d; color:#f4dfbf}
+#gb-scroll {
+  flex:1; min-height:0; overflow:auto; overscroll-behavior:contain;
+  scrollbar-width:thin; scrollbar-color:#97754b66 transparent; overflow-wrap:anywhere;
+}
+#gb-placeholder {
+  min-height:100%; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; text-align:center; padding:12px 0 20px;
+}
+#gb-placeholder svg {width:154px; height:auto; margin-bottom:13px; filter:drop-shadow(0 4px 20px #e99a2538)}
+#gb-placeholder strong {font:600 19px/1.65 'Noto Serif SC','Songti SC',serif; letter-spacing:.03em; color:#f4d59c}
+#gb-placeholder p,#gb-loading {font-size:13px; color:var(--muted); margin:6px 0 0; text-align:center}
+#gb-loading {padding:25px 0}
+#guestbook #gb-more {display:flex; width:100%; height:48px}
+.gb-thread {padding:16px 1px 9px}
+.gb-thread + .gb-thread {border-top:1px solid var(--rim)}
+.gb-meta {gap:9px; line-height:1.6; font-size:13px; color:#debf88}
+.gb-meta time {font-size:12px; color:#b2a38e; margin-left:auto}
+.gb-meta b {font-weight:600; letter-spacing:.025em}
+.gb-mine {font-size:11px; color:#fae4b9; background:#e9bf791a; border-radius:5px; padding:0 5px}
+.gb-text {white-space:pre-wrap; font-size:15px; line-height:1.65; margin:6px 0 0}
+.gb-withdrawn {font-size:13px; color:var(--muted); margin:3px 0 14px}
+.gb-options {gap:16px; min-height:10px; flex-wrap:wrap}
+#guestbook .gb-remove {color:#bdac94}
+#guestbook .gb-remove.confirm {color:#ffb29c}
+.gb-replies {padding-left:14px; border-left:2px solid #e6b87054; margin:5px 0 6px 4px}
+.gb-replies:empty {display:none}
+.gb-replies .gb-text {font-size:14px; color:#ece1cd}
+.gb-replies .gb-note + .gb-note {margin-top:10px}
+#guestbook .gb-earlier {margin:-4px 0 6px}
+#gb-form {flex:none; border-top:1px solid var(--rim); padding:12px 0 15px}
+#gb-public {display:block; font-size:12px; line-height:1.5; color:var(--muted); margin-bottom:9px}
+#gb-replying {font-size:13px; gap:10px; justify-content:space-between; margin:-6px 0 4px}
+#gb-replying span {white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#f2d9ac}
+#gb-body {
+  display:block; font:inherit; font-size:16px; line-height:1.5; width:100%;
+  resize:none; background:#09070566; color:#fff4df; border:1px solid #eac58a4f;
+  border-radius:13px; padding:10px 12px; margin:0; caret-color:var(--foil);
+}
+#gb-body::placeholder {color:#b2a18a}
+#gb-body:focus {outline:none; border-color:#deb773}
+.gb-actions {gap:12px; margin-top:10px; font-size:12px; color:var(--muted)}
+#gb-count {margin-left:auto; white-space:nowrap; font-variant-numeric:tabular-nums}
+#gb-status {line-height:1.5; color:var(--foil)}
+#gb-status.error,#gb-count.error {color:#ffb29c}
+#guestbook #gb-send {
+  background:linear-gradient(120deg,#f1d49a,#d8ae69); color:#20160b;
+  font-size:14px; font-weight:700; min-height:42px; border-radius:30px; padding:0 20px;
+}
+@media (hover:hover) {#guestbook button:enabled:hover {filter:brightness(1.22)}}
+@media (min-width:580px) and (min-height:540px) {
+  #guestbook[open] {align-items:center}
+  .gb-sheet {height:min(84vh,720px); border-radius:23px; border-bottom:1px solid #e8c17e60; padding:0 24px 4px}
+}
+@media (max-width:355px) {
+  .gb-sheet {padding-inline:13px}
+  .gb-actions {gap:8px}
+  #gb-public {font-size:11px}
+  #guestbook #gb-send {padding:0 14px}
+}
+@media (max-height:560px) {
+  .gb-sheet {height:100%}
+}
+#guestbook.compact .gb-head {padding:3px 0}
+#guestbook.compact .gb-sheet {height:100%; padding-bottom:0}
+#guestbook.compact #gb-form {padding:7px 0}
+#guestbook.compact #gb-body {height:46px}
+#guestbook.compact #gb-public {margin-bottom:5px}
+#guestbook.compact .gb-actions {margin-top:5px}
+#guestbook.compact #gb-replying {margin:-5px 0 0}
+#guestbook.compact #gb-placeholder svg {width:95px; margin-bottom:4px}
+@media (prefers-reduced-motion:no-preference) {
+  #guestbook[open] .gb-sheet {animation:gb-enter .26s cubic-bezier(.18,.74,.27,1)}
+  #gb-refresh:disabled svg {animation:gb-spin .9s linear infinite}
+}
+@keyframes gb-enter {from {opacity:0; transform:translateY(22px)}}
+@keyframes gb-spin {to {transform:rotate(360deg)}}

@@ -9,8 +9,12 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="archive.css?v=9">
   <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="martini.css?v=10">
+  <link rel="stylesheet" href="guestbook.css?v=10">
   <script defer src="archive.js?v=9"></script>
   <script defer src="votes.js?v=7"></script>
+  <script defer src="guestbook.js?v=10"></script>
+  <script defer src="martini.js?v=10"></script>
 </head>
 <body>
 <section class="hero" aria-labelledby="welcome-title">
@@ -2138,5 +2142,63 @@
   </div>
 </div>
 </div>
+<dialog id="guestbook" aria-labelledby="gb-title" aria-describedby="gb-public">
+  <div class="gb-sheet">
+    <div class="gb-head">
+      <img src="maybe.svg" width="76" height="33" alt="Maybe">
+      <h2 id="gb-title">吐槽墙</h2>
+      <button type="button" id="gb-refresh" title="刷新留言" aria-label="刷新留言">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6.5M20 5v6h-6"/></svg>
+      </button>
+      <button type="button" id="gb-close" aria-label="关闭吐槽墙" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="gb-scroll" tabindex="0" role="region" aria-label="公开留言和回复">
+      <div id="gb-placeholder" hidden>
+        <svg width="176" height="106" viewBox="0 0 176 106" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="gb-amber" x2=".8" y2="1"><stop stop-color="#ffda81"/><stop offset="1" stop-color="#ae4d14"/></linearGradient>
+            <linearGradient id="gb-reflection" x2=".9" y2=".6"><stop stop-color="#fff1ce" stop-opacity=".27"/><stop offset=".48" stop-color="#deb469" stop-opacity=".04"/><stop offset="1" stop-color="#ffedb7" stop-opacity=".16"/></linearGradient>
+          </defs>
+          <g stroke="#ebcd93" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+            <g transform="rotate(15 55 68)">
+              <path d="M31 42h46l-3 45q0 4-4 4H38q-4 0-4-4Z" fill="url(#gb-reflection)"/>
+              <path d="m35 67 38-9-1.6 25q0 2-3 2h-29q-2 0-2.5-2Z" stroke="none" fill="url(#gb-amber)"/>
+              <path d="M36 48l1 13m5-7 16-3 3 15-16 4Zm20 9 9 4-6 13-13-5" stroke="#ffedca" stroke-width="1.2"/>
+              <path d="M38 87h31M35 45h38" opacity=".55"/>
+            </g>
+            <g transform="rotate(-16 112 51)">
+              <path d="M84 27h58l-29 32Z" fill="url(#gb-reflection)"/>
+              <path d="m92 33 34 7-13 15Z" stroke="none" fill="url(#gb-amber)"/>
+              <path d="M113 59v24q0 3 4 4l10 3H99l10-3q4-1 4-4M92 31l12 14m33-30-22 29"/>
+              <circle cx="125" cy="31" r="5" fill="#a2372e" stroke="#e57c5f"/>
+              <path d="M124 25q-7 1-10-6 9-1 10 6Zm3-2q1-7 9-9-1 8-9 9Z" fill="#4f8565" stroke="#79a079"/>
+            </g>
+            <path d="M68 15v9m-4.5-4.5h9M22 55v6m-3-3h6m122 4v11m-5.5-5.5h11"/>
+            <path d="M81 3q0 10 7 11-7 1-7 11-1-10-8-11 7-1 8-11Z" stroke="none" fill="#ffe2a4"/>
+          </g>
+        </svg>
+        <strong>今晚这杯，合你口味吗？</strong>
+        <p>还没人留言，来开个头吧。</p>
+      </div>
+      <div id="gb-feed"></div>
+      <button id="gb-more" type="button" hidden>查看更多留言</button>
+      <div id="gb-loading" role="status">正在读留言…</div>
+    </div>
+    <form id="gb-form">
+      <div id="gb-replying" hidden>
+        <span></span><button type="button" id="gb-cancel">取消回复</button>
+      </div>
+      <label for="gb-body" id="gb-public">留言和回复对所有人可见，请勿留下联系方式。</label>
+      <textarea id="gb-body" placeholder="写下你的吐槽…" aria-label="留言内容" aria-describedby="gb-public" rows="2" required></textarea>
+      <div class="gb-actions">
+        <span id="gb-status" role="status" aria-live="polite"></span>
+        <span id="gb-count">0 / 200</span>
+        <button id="gb-send" type="submit" disabled>发布留言</button>
+      </div>
+    </form>
+  </div>
+</dialog>
 </body>
 </html>
