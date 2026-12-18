@@ -9,6 +9,7 @@
     toggle: section.querySelector('.group-toggle'),
     action: section.querySelector('.group-action'),
     panel: section.querySelector('.group-cards'),
+    other: !!section.querySelector('#age-other'),
     count: section.querySelector('.cnt'),
     expanded: true,
     entries: [...section.querySelectorAll('.card')].map(card => ({
@@ -41,7 +42,8 @@
     for (const group of groups) {
       let count = 0;
       for (const { card, text } of group.entries) {
-        const matches = (category === 'all' || card.dataset.cat === category)
+        const matches = (category === 'all' || card.dataset.cat === category ||
+          (category === 'non-whisky' && group.other))
           && text.includes(keyword);
         card.hidden = !matches;
         if (matches) count++;
@@ -52,6 +54,7 @@
       setExpanded(group, filtering || group.expanded);
     }
     empty.style.display = total ? 'none' : 'block';
+    window.scrollTo({top: 0, behavior: 'instant'});
   }
 
   search.addEventListener('input', filter);
@@ -67,7 +70,124 @@
   const brand = document.querySelector('.brandline');
   const isDeepLink = () => /^#s\d{2}$/.test(location.hash) && document.getElementById(location.hash.slice(1));
 
+  const header = document.querySelector('header');
+  const directory = document.querySelector('#directory');
+  const opener = document.querySelector('#open-directory');
+  const resetFilters = directory.querySelector('#reset-directory');
+  const guide = document.querySelector('#guide-title');
+  const nativeDialog = typeof directory.showModal === 'function';
+
+  function jumpTo(target) {
+    target.focus({preventScroll: true});
+    const top = target.getBoundingClientRect().top - header.getBoundingClientRect().bottom - 12;
+    window.scrollBy({top, behavior: 'instant'});
+  }
+
+  function closeDirectory() {
+    if (!directory.hasAttribute('open')) return;
+    if (nativeDialog) directory.close();
+    else {
+      directory.removeAttribute('open');
+      opener.focus({preventScroll: true});
+    }
+    document.body.classList.remove('directory-open');
+  }
+
+  for (const group of groups) {
+    const link = document.createElement('button');
+    link.type = 'button';
+    link.className = 'destination';
+    link.setAttribute('aria-controls', group.panel.id);
+    const name = document.createElement('span');
+    name.textContent = group.panel.id === 'age-nas' ? '无年份 · NAS' :
+      group.section.querySelector('.group-title').textContent;
+    const count = document.createElement('small');
+    link.append(name, count);
+    link.addEventListener('click', () => {
+      closeDirectory();
+      setExpanded(group, true);
+      jumpTo(group.toggle);
+    });
+    directory.querySelector(group.other ? '#other-index' : '#ages').append(link);
+    group.link = link;
+    group.linkCount = count;
+  }
+
+  function updateDirectory() {
+    const anchor = header.getBoundingClientRect().bottom + 48;
+    let current, whiskyCount = 0, total = 0;
+    for (const group of groups) {
+      group.link.hidden = group.section.hidden;
+      group.link.removeAttribute('aria-current');
+      if (group.section.hidden) continue;
+      group.linkCount.textContent = group.count.textContent;
+      const size = group.entries.filter(entry => !entry.card.hidden).length;
+      if (!group.other) whiskyCount += size;
+      total += size;
+      if (group.section.getBoundingClientRect().top <= anchor) current = group;
+    }
+    if (current && guide.getBoundingClientRect().top > anchor) {
+      current.link.setAttribute('aria-current', 'location');
+    }
+    directory.querySelector('#whisky-index').hidden = !whiskyCount;
+    directory.querySelector('#whisky-count').textContent = whiskyCount + ' 款';
+    directory.querySelector('#directory-empty').hidden = !!total;
+    resetFilters.hidden = !filtering;
+  }
+
+  opener.addEventListener('click', () => {
+    updateDirectory();
+    if (nativeDialog) directory.showModal();
+    else {
+      // Older embedded browsers can still use the same index as a fixed panel.
+      directory.setAttribute('open', '');
+      directory.querySelector('#close-directory').focus({preventScroll: true});
+    }
+    directory.scrollTop = 0;
+    document.body.classList.add('directory-open');
+  });
+  directory.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeDirectory();
+  });
+  if (!nativeDialog) {
+    const backdrop = document.createElement('div');
+    backdrop.className = 'directory-backdrop';
+    directory.before(backdrop);
+    backdrop.addEventListener('click', closeDirectory);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && directory.hasAttribute('open')) {
+        event.preventDefault();
+        closeDirectory();
+      }
+    });
+  }
+  directory.addEventListener('click', event => {
+    if (event.target === directory) closeDirectory();
+  });
+  directory.querySelector('#close-directory').addEventListener('click', closeDirectory);
+  function clearFilters() {
+    search.value = '';
+    chips[0].click();
+    document.querySelector('#chips').scrollLeft = 0;
+  }
+  resetFilters.addEventListener('click', () => {
+    clearFilters();
+    updateDirectory();
+    directory.querySelector('#close-directory').focus();
+  });
+  directory.querySelector('#to-top').addEventListener('click', () => {
+    closeDirectory();
+    brand.focus({preventScroll: true});
+    window.scrollTo({top: 0, behavior: 'instant'});
+  });
+  directory.querySelector('#to-guide').addEventListener('click', () => {
+    closeDirectory();
+    jumpTo(guide);
+  });
+
   function showCatalog(visible) {
+    closeDirectory();
     document.body.classList.toggle('exploring', visible);
     if (!visible && document.documentElement.classList.contains('with-tools')) {
       document.querySelector('#hide-tools').click();
@@ -100,17 +220,12 @@
     const card = document.getElementById(id);
     if (!card) return;
     if (!document.body.classList.contains('exploring')) showCatalog(true);
-    if (card.hidden) {
-      search.value = '';
-      chips[0].click();
-    }
+    closeDirectory();
+    if (card.hidden) clearFilters();
     const group = groups.find(item => item.panel.contains(card));
     setExpanded(group, true);
     card.open = true;
-    requestAnimationFrame(() => {
-      const header = document.querySelector('header').getBoundingClientRect();
-      window.scrollBy({top: card.getBoundingClientRect().top - header.bottom - 12, behavior: 'instant'});
-    });
+    requestAnimationFrame(() => jumpTo(card.querySelector('summary')));
   }
   window.addEventListener('hashchange', openById);
   // Correct the browser's initial fragment jump after the sticky header has its final height.
@@ -287,7 +402,7 @@
   show.addEventListener('click', () => toggleTools(true));
   hide.addEventListener('click', () => toggleTools(false));
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !bar.hidden) toggleTools(false);
+    if (event.key === 'Escape' && !event.defaultPrevented && !bar.hidden && !directory.hasAttribute('open')) toggleTools(false);
   });
   let reset;
   share.addEventListener('click', async () => {

@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>烈酒档案 · 75 款在售酒款详解</title>
+  <title>烈酒档案 · 74 款在售酒款详解</title>
   <meta name="description" content="查看每瓶烈酒的来历与风味，按酒款、酒类、产区或风味查找品鉴笔记和饮用建议。">
   <meta property="og:title" content="烈酒档案">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="archive.css?v=6">
+  <link rel="stylesheet" href="archive.css?v=7">
   <link rel="stylesheet" href="fonts.css">
-  <script defer src="archive.js?v=6"></script>
-  <script defer src="votes.js?v=6"></script>
+  <script defer src="archive.js?v=7"></script>
+  <script defer src="votes.js?v=7"></script>
 </head>
 <body>
 <section class="hero" aria-labelledby="welcome-title">
@@ -25,9 +25,9 @@
       <p><span>从酒厂的故事与蒸馏工艺，</span><span>读到杯中的香气、口感与余韵。</span></p>
       <p><span>点开酒款看完整档案，也可以直接搜</span><span>「泥煤」「雪莉」或「花椒」。</span></p>
       <div class="stats">
-        <div class="stat"><b>75</b><i>在售酒款</i></div>
-        <div class="stat"><b>58</b><i>单一麦芽</i></div>
-        <div class="stat"><b>12</b><i>酒龄区间</i></div>
+        <div class="stat"><b>74</b><i>在售酒款</i></div>
+        <div class="stat"><b>57</b><i>单一麦芽</i></div>
+        <div class="stat"><b>12</b><i>酒单分组</i></div>
         <div class="stat"><b>6</b><i>产区体系</i></div>
       </div>
     </div>
@@ -40,15 +40,17 @@
 <div id="catalog">
 <template id="vote-controls">
   <span class="reactions" role="group">
-    <button type="button" value="1" aria-pressed="false">
+    <button type="button" value="1" aria-label="喜爱" title="喜爱" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 5.6a5.25 5.25 0 0 0-7.4 0L12 6.8l-1.2-1.2a5.25 5.25 0 0 0-7.4 7.45L12 21l8.6-7.95a5.25 5.25 0 0 0 0-7.45Z"/></svg>
-      喜爱 <span class="votes">–</span>
     </button>
-    <button type="button" value="-1" aria-pressed="false">
+    <button type="button" value="-1" aria-label="不能接受" title="不能接受" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.8 19A9.6 9.6 0 1 1 21.5 13M7.1 10.3l2.4-1.5m5 0 2.4 1.5m-8.2 6q3.3-3.5 6.6 0"/><path class="tear" d="M19.3 12.8s-1.7 2-1.7 3a1.7 1.7 0 0 0 3.4 0c0-1-1.7-3-1.7-3Z"/></svg>
-      不能接受 <span class="votes">–</span>
     </button>
   </span>
+  <div class="vote-totals">
+    <span>喜爱 <b class="votes">–</b> 票</span>
+    <span>不能接受 <b class="votes">–</b> 票</span>
+  </div>
 </template>
 <div id="vote-notice" role="status" aria-live="polite"></div>
 <aside id="tools" aria-label="页面工具" hidden>
@@ -67,9 +69,15 @@
       <div class="brand">烈酒档案<span> · </span>Spirits Archive</div>
       <img class="wordmark" src="maybe.svg" width="256" height="112" alt="Maybe">
     </a>
-    <div class="searchrow"><input id="q" aria-label="搜索酒款、产区或风味" type="search" placeholder="搜索酒款、产区或风味，如 泥煤 / 斯佩塞 / 雪莉" autocomplete="off"></div>
+    <div class="searchrow">
+      <input id="q" aria-label="搜索酒款、产区或风味" type="search" placeholder="搜索酒款、产区或风味" autocomplete="off">
+      <button type="button" id="open-directory" aria-haspopup="dialog" aria-controls="directory">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4h11M7 10h11M7 16h11M2 4h.5M2 10h.5M2 16h.5"/></svg>目录
+      </button>
+    </div>
     <div class="chips" id="chips" role="group" aria-label="酒类">
-      <button class="chip" data-cat="all" aria-pressed="true">全部 75</button>
+      <button class="chip" data-cat="all" aria-pressed="true">全部 74</button>
+      <button class="chip" data-cat="non-whisky" aria-pressed="false">其他烈酒</button>
       <button class="chip" data-cat="single" aria-pressed="false">单一麦芽</button>
       <button class="chip" data-cat="blend" aria-pressed="false">调和 · 其他威士忌</button>
       <button class="chip" data-cat="bourbon" aria-pressed="false">波本</button>
@@ -78,13 +86,34 @@
     </div>
   </div>
 </header>
+<dialog id="directory" aria-labelledby="directory-title">
+  <div class="directory-inner">
+    <div class="directory-head">
+      <h2 id="directory-title">酒单目录</h2>
+      <button type="button" id="reset-directory" hidden>清除筛选</button>
+      <button type="button" id="close-directory" aria-label="关闭目录" autofocus>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>
+      </button>
+    </div>
+    <div id="whisky-index">
+      <h3>威士忌<span id="whisky-count"></span></h3>
+      <div id="ages"></div>
+    </div>
+    <div id="other-index"></div>
+    <p id="directory-empty" hidden>没有匹配的酒款，清除筛选可查看全部分组。</p>
+    <div class="directory-links">
+      <button type="button" id="to-top"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14M10 18V7m-5 5 5-5 5 5"/></svg>酒单顶部</button>
+      <button type="button" id="to-guide">品鉴指南<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</dialog>
 <main class="wrap">
 
 <section class="group" data-age="无年份">
   <h2 class="group-h">
     <button type="button" class="group-toggle" aria-expanded="true" aria-controls="age-nas">
       <span class="group-title">NAS · 无年份标注</span><span class="rule"></span>
-      <span class="cnt">27 款</span><span class="group-action">收起</span>
+      <span class="cnt">18 款</span><span class="group-action">收起</span>
     </button>
   </h2>
   <div class="group-cards" id="age-nas">
@@ -111,81 +140,6 @@
       <div><b>余韵</b>干爽，辛香与木质单宁收尾</div>
     </div>
     <p class="serve"><b>饮用建议</b>纯饮或加一块大冰；做 Old Fashioned 骨架很稳</p>
-  </div>
-</details>
-<details class="card" id="s02" data-cat="gin">
-  <summary>
-    <span class="num">02</span>
-    <span class="sm">
-      <span class="nm">希普史密斯金酒</span>
-      <span class="en">Sipsmith London Dry Gin</span>
-      <span class="tags"><span class="tag">伦敦干型</span><span class="tag">杜松</span><span class="tag">柑橘皮</span></span>
-    </span>
-    <span class="arrow" aria-hidden="true">▶</span>
-  </summary>
-  <div class="meta">
-    <div><span class="k">类型 · 产区</span><span class="v">金酒 ／ 英国 · 伦敦</span></div>
-    <div><span class="k">酒精度</span><span class="v">41.6%</span></div>
-    <div><span class="k">桶型 · 熟成</span><span class="v">—</span></div>
-  </div>
-  <div class="body">
-    <p>2009 年在伦敦创立，是伦敦近两百年里第一家拿到蒸馏许可的小型金酒厂，起步时只有一台叫 Prudence 的铜壶车式蒸馏器，坚持一次只蒸一小批。十种植物包括杜松、芫荽、当归、橙皮、柠檬皮、甘草、鸢尾根、杏仁、肉桂与橙花。</p>
-    <div class="taste">
-      <div><b>闻香</b>杜松清亮，柑橘皮油润</div>
-      <div><b>口感</b>干型、杜松主导，中段柑橘与花香</div>
-      <div><b>余韵</b>干净微苦，甘草回甘</div>
-    </div>
-    <p class="serve"><b>饮用建议</b>Martini、Gin &amp; Tonic 都很标准</p>
-  </div>
-</details>
-<details class="card" id="s03" data-cat="gin">
-  <summary>
-    <span class="num">03</span>
-    <span class="sm">
-      <span class="nm">巷贩小酒 东方限定</span>
-      <span class="en">Peddlers Gin Co. Oriental Exclusive</span>
-      <span class="tags"><span class="tag">国产手工金酒</span><span class="tag">四川花椒</span><span class="tag">佛手柑</span></span>
-    </span>
-    <span class="arrow" aria-hidden="true">▶</span>
-  </summary>
-  <div class="meta">
-    <div><span class="k">类型 · 产区</span><span class="v">金酒 ／ 中国 · 上海</span></div>
-    <div><span class="k">酒精度</span><span class="v">45.7%</span></div>
-    <div><span class="k">桶型 · 熟成</span><span class="v">—</span></div>
-  </div>
-  <div class="body">
-    <p>2016 年诞生于上海，中国大陆第一款手工金酒。11 种植物里把中式元素放在杜松之外的核心：四川花椒、佛手柑、莲花、薄荷、桂皮、甘草、新疆杏仁、荜澄茄等。蒸馏与蒸汽两种方式分别萃取香气后再调和，这一批次在 CWSA 中国环球葡萄酒与烈酒大赛拿过金奖、旧金山世界烈酒大赛拿过银奖。</p>
-    <div class="taste">
-      <div><b>闻香</b>佛手与花椒的柑橘辛香，底下是杜松与莲花</div>
-      <div><b>口感</b>入口柔、麻感细微，柑橘与茶感清晰</div>
-      <div><b>余韵</b>花椒的麻与甘草的甜，收得干净</div>
-    </div>
-    <p class="serve"><b>饮用建议</b>加汤力水最能体现花椒；配川菜、粤菜冷盘很合适</p>
-  </div>
-</details>
-<details class="card" id="s04" data-cat="gin">
-  <summary>
-    <span class="num">04</span>
-    <span class="sm">
-      <span class="nm">马丁米勒金酒</span>
-      <span class="en">Martin Miller&#x27;s Gin</span>
-      <span class="tags"><span class="tag">冰川水</span><span class="tag">圆润</span><span class="tag">柠檬皮</span></span>
-    </span>
-    <span class="arrow" aria-hidden="true">▶</span>
-  </summary>
-  <div class="meta">
-    <div><span class="k">类型 · 产区</span><span class="v">金酒 ／ 英格兰 · 冰岛</span></div>
-    <div><span class="k">酒精度</span><span class="v">40%</span></div>
-    <div><span class="k">桶型 · 熟成</span><span class="v">—</span></div>
-  </div>
-  <div class="body">
-    <p>1999 年由一位葡萄酒商与一位调酒师创立，做法很特别：在英格兰用铜壶蒸馏，再把高浓度原酒运到冰岛，用当地冰川软水稀释到 40%。极软的水让杜松与柑橘的香气更外放，口感明显比同价位伦敦干更圆。</p>
-    <div class="taste">
-      <div><b>闻香</b>柠檬皮、杜松、淡淡黄瓜</div>
-      <div><b>口感</b>柔顺，柑橘明亮</div>
-      <div><b>余韵</b>清爽短促</div>
-    </div>
-    <p class="serve"><b>饮用建议</b>Gin &amp; Tonic 首选，柑橘装饰点到为止</p>
   </div>
 </details>
 <details class="card" id="s05" data-cat="single">
@@ -286,156 +240,6 @@
       <div><b>余韵</b>长、干爽</div>
     </div>
     <p class="serve"><b>饮用建议</b>纯饮，加两三滴水，别用冰压香气</p>
-  </div>
-</details>
-<details class="card" id="s09" data-cat="gin">
-  <summary>
-    <span class="num">09</span>
-    <span class="sm">
-      <span class="nm">季之美金酒</span>
-      <span class="en">Ki No Bi Kyoto Dry Gin</span>
-      <span class="tags"><span class="tag">京都</span><span class="tag">玉露</span><span class="tag">山椒</span></span>
-    </span>
-    <span class="arrow" aria-hidden="true">▶</span>
-  </summary>
-  <div class="meta">
-    <div><span class="k">类型 · 产区</span><span class="v">金酒 ／ 日本 · 京都</span></div>
-    <div><span class="k">酒精度</span><span class="v">45.7%</span></div>
-    <div><span class="k">桶型 · 熟成</span><span class="v">—</span></div>
-  </div>
-  <div class="body">
-    <p>由京都酒造与调酒师团队合创，是日本第一款真正意义上的“京都干金酒”。基底用米酒精，植物分六组（base、柑橘、茶、草本、香料、花香）分别蒸馏后再调和，其中用到宇治玉露、山椒、竹叶、紫苏，水取自京都伏见。</p>
-    <div class="taste">
-      <div><b>闻香</b>柚子、玉露茶、山椒</div>
-      <div><b>口感</b>干净，茶感明显，尾段微辛</div>
-      <div><b>余韵</b>清冽</div>
-    </div>
-    <p class="serve"><b>饮用建议</b>Gin &amp; Tonic 或 Martini，别用强烈柑橘装饰抢戏</p>
-  </div>
-</details>
-<details class="card" id="s10" data-cat="gin">
-  <summary>
-    <span class="num">10</span>
-    <span class="sm">
-      <span class="nm">伦敦 1 号金酒</span>
-      <span class="en">London No.1 Original Blue Gin</span>
-      <span class="tags"><span class="tag">天然蓝色</span><span class="tag">变色</span><span class="tag">老伦敦干</span></span>
-    </span>
-    <span class="arrow" aria-hidden="true">▶</span>
-  </summary>
-  <div class="meta">
-    <div><span class="k">类型 · 产区</span><span class="v">金酒 ／ 英国 · 伦敦</span></div>
-    <div><span class="k">酒精度</span><span class="v">47%</span></div>
-    <div><span class="k">桶型 · 熟成</span><span class="v">—</span></div>
-  </div>
-  <div class="body">
-    <p>由 Gonzalez Byass 家族在英国蒸馏，最显眼的是天然蓝色（来自栀子花萃取），加汤力水后会从蓝变成淡紫粉。47% 在金酒里偏高，植物配方以杜松、当归、柠檬、橙皮、鸢尾根、甘草、桂皮为主，风格偏老派的浓郁伦敦干。</p>
-    <div class="taste">
-      <div><b>闻香</b>杜松与芫荽、花香</div>
-      <div><b>口感</b>饱满，辛香强</div>
-      <div><b>余韵</b>长、微苦</div>
-    </div>
-    <p class="serve"><b>饮用建议</b>变色本身就是卖点，做 Gin &amp; Tonic 最合适</p>
-  </div>
-</details>
-<details class="card" id="s11" data-cat="other">
-  <summary>
-    <span class="num">11</span>
-    <span class="sm">
-      <span class="nm">Haku 白伏特加</span>
-      <span class="en">Haku Vodka</span>
-      <span class="tags"><span class="tag">米麹</span><span class="tag">柔滑</span><span class="tag">清甜</span></span>
-    </span>
-    <span class="arrow" aria-hidden="true">▶</span>
-  </summary>
-  <div class="meta">
-    <div><span class="k">类型 · 产区</span><span class="v">伏特加 ／ 日本</span></div>
-    <div><span class="k">酒精度</span><span class="v">40%</span></div>
-    <div><span class="k">桶型 · 熟成</span><span class="v">白桦炭过滤</span></div>
-  </div>
-  <div class="body">
-    <p>三得利 2018 年推出，“白”即 Haku。原料是日本产白米，经传统麹菌糖化后发酵，再在铜壶中蒸馏，最后用白桦炭过滤。米麹带来的甜润是它区别于谷物伏特加的关键，入口比多数伏特加更柔。店内这支酒标有损，属库存陈化品，风味不受影响。</p>
-    <div class="taste">
-      <div><b>闻香</b>米香、淡淡甘蔗甜</div>
-      <div><b>口感</b>柔滑，刺激感极低</div>
-      <div><b>余韵</b>干净微甜</div>
-    </div>
-    <p class="serve"><b>饮用建议</b>冰镇纯饮或 Vodka Soda</p>
-  </div>
-</details>
-<details class="card" id="s12" data-cat="other">
-  <summary>
-    <span class="num">12</span>
-    <span class="sm">
-      <span class="nm">人头马 XO</span>
-      <span class="en">Rémy Martin XO Fine Champagne</span>
-      <span class="tags"><span class="tag">特优香槟干邑</span><span class="tag">无花果</span><span class="tag">丝滑</span></span>
-    </span>
-    <span class="arrow" aria-hidden="true">▶</span>
-  </summary>
-  <div class="meta">
-    <div><span class="k">类型 · 产区</span><span class="v">干邑 ／ 法国 · 干邑 特优香槟区</span></div>
-    <div><span class="k">酒精度</span><span class="v">40%</span></div>
-    <div><span class="k">桶型 · 熟成</span><span class="v">法国橡木桶（特隆塞与利穆赞）</span></div>
-  </div>
-  <div class="body">
-    <p>只用大小香槟区的葡萄，XO 由最多 400 种不同年份的生命之水调配，最老的超过 30 年。特优香槟干邑的定位让它的花香与果香比普通干邑更细，是干邑里“优雅”一侧的标准答案。</p>
-    <div class="taste">
-      <div><b>闻香</b>成熟李子、无花果、玫瑰</div>
-      <div><b>口感</b>丝滑，蜂蜜与雪茄盒</div>
-      <div><b>余韵</b>长，可可与皮革</div>
-    </div>
-    <p class="serve"><b>饮用建议</b>室温纯饮，用手掌温杯</p>
-  </div>
-</details>
-<details class="card" id="s13" data-cat="other">
-  <summary>
-    <span class="num">13</span>
-    <span class="sm">
-      <span class="nm">拿破仑至尊干邑</span>
-      <span class="en">Courvoisier XO</span>
-      <span class="tags"><span class="tag">坚果</span><span class="tag">焦糖</span><span class="tag">圆润</span></span>
-    </span>
-    <span class="arrow" aria-hidden="true">▶</span>
-  </summary>
-  <div class="meta">
-    <div><span class="k">类型 · 产区</span><span class="v">干邑 ／ 法国 · 干邑 大小香槟区 + 边缘区</span></div>
-    <div><span class="k">酒精度</span><span class="v">40%</span></div>
-    <div><span class="k">桶型 · 熟成</span><span class="v">法国橡木桶</span></div>
-  </div>
-  <div class="body">
-    <p>Courvoisier 因拿破仑御用供应商的传说得名，XO 以大小香槟区与边缘区原酒调配，在自家桶厂制作的橡木桶中陈年。风格比人头马更偏坚果与焦糖，甜感更明显。</p>
-    <div class="taste">
-      <div><b>闻香</b>太妃、烤杏仁、橙皮</div>
-      <div><b>口感</b>圆润，香草与干果</div>
-      <div><b>余韵</b>中长，甜香料</div>
-    </div>
-    <p class="serve"><b>饮用建议</b>纯饮，或加一块冰</p>
-  </div>
-</details>
-<details class="card" id="s14" data-cat="other">
-  <summary>
-    <span class="num">14</span>
-    <span class="sm">
-      <span class="nm">唐胡里奥白</span>
-      <span class="en">Don Julio Blanco</span>
-      <span class="tags"><span class="tag">100% 蓝韦伯</span><span class="tag">青椒</span><span class="tag">柑橘</span></span>
-    </span>
-    <span class="arrow" aria-hidden="true">▶</span>
-  </summary>
-  <div class="meta">
-    <div><span class="k">类型 · 产区</span><span class="v">龙舌兰 ／ 墨西哥 · 哈利斯科高地</span></div>
-    <div><span class="k">酒精度</span><span class="v">38%</span></div>
-    <div><span class="k">桶型 · 熟成</span><span class="v">不锈钢（不经木桶）</span></div>
-  </div>
-  <div class="body">
-    <p>Don Julio González 1942 年创立，是哈利斯科高地龙舌兰的代表。白标不经木桶，蒸馏后直接装瓶，用 100% 蓝色韦伯龙舌兰、慢烤 72 小时。38% 是墨西哥本土常见装瓶强度，比出口版更保留植物感。</p>
-    <div class="taste">
-      <div><b>闻香</b>熟龙舌兰、青椒、柑橘</div>
-      <div><b>口感</b>清爽微甜，带白胡椒</div>
-      <div><b>余韵</b>干净，带矿物感</div>
-    </div>
-    <p class="serve"><b>饮用建议</b>Margarita 首选；纯饮配盐与青柠</p>
   </div>
 </details>
 <details class="card" id="s15" data-cat="single">
@@ -2040,10 +1844,245 @@
 </details>
   </div>
 </section>
+<section class="group" data-age="其他烈酒">
+  <h2 class="group-h">
+    <button type="button" class="group-toggle" aria-expanded="true" aria-controls="age-other">
+      <span class="group-title">其他烈酒</span><span class="rule"></span>
+      <span class="cnt">9 款</span><span class="group-action">收起</span>
+    </button>
+  </h2>
+  <div class="group-cards" id="age-other">
+<details class="card" id="s02" data-cat="gin">
+  <summary>
+    <span class="num">02</span>
+    <span class="sm">
+      <span class="nm">希普史密斯金酒</span>
+      <span class="en">Sipsmith London Dry Gin</span>
+      <span class="tags"><span class="tag">伦敦干型</span><span class="tag">杜松</span><span class="tag">柑橘皮</span></span>
+    </span>
+    <span class="arrow" aria-hidden="true">▶</span>
+  </summary>
+  <div class="meta">
+    <div><span class="k">类型 · 产区</span><span class="v">金酒 ／ 英国 · 伦敦</span></div>
+    <div><span class="k">酒精度</span><span class="v">41.6%</span></div>
+    <div><span class="k">桶型 · 熟成</span><span class="v">—</span></div>
+  </div>
+  <div class="body">
+    <p>2009 年在伦敦创立，是伦敦近两百年里第一家拿到蒸馏许可的小型金酒厂，起步时只有一台叫 Prudence 的铜壶车式蒸馏器，坚持一次只蒸一小批。十种植物包括杜松、芫荽、当归、橙皮、柠檬皮、甘草、鸢尾根、杏仁、肉桂与橙花。</p>
+    <div class="taste">
+      <div><b>闻香</b>杜松清亮，柑橘皮油润</div>
+      <div><b>口感</b>干型、杜松主导，中段柑橘与花香</div>
+      <div><b>余韵</b>干净微苦，甘草回甘</div>
+    </div>
+    <p class="serve"><b>饮用建议</b>Martini、Gin &amp; Tonic 都很标准</p>
+  </div>
+</details>
+<details class="card" id="s03" data-cat="gin">
+  <summary>
+    <span class="num">03</span>
+    <span class="sm">
+      <span class="nm">巷贩小酒 东方限定</span>
+      <span class="en">Peddlers Gin Co. Oriental Exclusive</span>
+      <span class="tags"><span class="tag">国产手工金酒</span><span class="tag">四川花椒</span><span class="tag">佛手柑</span></span>
+    </span>
+    <span class="arrow" aria-hidden="true">▶</span>
+  </summary>
+  <div class="meta">
+    <div><span class="k">类型 · 产区</span><span class="v">金酒 ／ 中国 · 上海</span></div>
+    <div><span class="k">酒精度</span><span class="v">45.7%</span></div>
+    <div><span class="k">桶型 · 熟成</span><span class="v">—</span></div>
+  </div>
+  <div class="body">
+    <p>2016 年诞生于上海，中国大陆第一款手工金酒。11 种植物里把中式元素放在杜松之外的核心：四川花椒、佛手柑、莲花、薄荷、桂皮、甘草、新疆杏仁、荜澄茄等。蒸馏与蒸汽两种方式分别萃取香气后再调和，这一批次在 CWSA 中国环球葡萄酒与烈酒大赛拿过金奖、旧金山世界烈酒大赛拿过银奖。</p>
+    <div class="taste">
+      <div><b>闻香</b>佛手与花椒的柑橘辛香，底下是杜松与莲花</div>
+      <div><b>口感</b>入口柔、麻感细微，柑橘与茶感清晰</div>
+      <div><b>余韵</b>花椒的麻与甘草的甜，收得干净</div>
+    </div>
+    <p class="serve"><b>饮用建议</b>加汤力水最能体现花椒；配川菜、粤菜冷盘很合适</p>
+  </div>
+</details>
+<details class="card" id="s04" data-cat="gin">
+  <summary>
+    <span class="num">04</span>
+    <span class="sm">
+      <span class="nm">马丁米勒金酒</span>
+      <span class="en">Martin Miller&#x27;s Gin</span>
+      <span class="tags"><span class="tag">冰川水</span><span class="tag">圆润</span><span class="tag">柠檬皮</span></span>
+    </span>
+    <span class="arrow" aria-hidden="true">▶</span>
+  </summary>
+  <div class="meta">
+    <div><span class="k">类型 · 产区</span><span class="v">金酒 ／ 英格兰 · 冰岛</span></div>
+    <div><span class="k">酒精度</span><span class="v">40%</span></div>
+    <div><span class="k">桶型 · 熟成</span><span class="v">—</span></div>
+  </div>
+  <div class="body">
+    <p>1999 年由一位葡萄酒商与一位调酒师创立，做法很特别：在英格兰用铜壶蒸馏，再把高浓度原酒运到冰岛，用当地冰川软水稀释到 40%。极软的水让杜松与柑橘的香气更外放，口感明显比同价位伦敦干更圆。</p>
+    <div class="taste">
+      <div><b>闻香</b>柠檬皮、杜松、淡淡黄瓜</div>
+      <div><b>口感</b>柔顺，柑橘明亮</div>
+      <div><b>余韵</b>清爽短促</div>
+    </div>
+    <p class="serve"><b>饮用建议</b>Gin &amp; Tonic 首选，柑橘装饰点到为止</p>
+  </div>
+</details>
+<details class="card" id="s09" data-cat="gin">
+  <summary>
+    <span class="num">09</span>
+    <span class="sm">
+      <span class="nm">季之美金酒</span>
+      <span class="en">Ki No Bi Kyoto Dry Gin</span>
+      <span class="tags"><span class="tag">京都</span><span class="tag">玉露</span><span class="tag">山椒</span></span>
+    </span>
+    <span class="arrow" aria-hidden="true">▶</span>
+  </summary>
+  <div class="meta">
+    <div><span class="k">类型 · 产区</span><span class="v">金酒 ／ 日本 · 京都</span></div>
+    <div><span class="k">酒精度</span><span class="v">45.7%</span></div>
+    <div><span class="k">桶型 · 熟成</span><span class="v">—</span></div>
+  </div>
+  <div class="body">
+    <p>由京都酒造与调酒师团队合创，是日本第一款真正意义上的“京都干金酒”。基底用米酒精，植物分六组（base、柑橘、茶、草本、香料、花香）分别蒸馏后再调和，其中用到宇治玉露、山椒、竹叶、紫苏，水取自京都伏见。</p>
+    <div class="taste">
+      <div><b>闻香</b>柚子、玉露茶、山椒</div>
+      <div><b>口感</b>干净，茶感明显，尾段微辛</div>
+      <div><b>余韵</b>清冽</div>
+    </div>
+    <p class="serve"><b>饮用建议</b>Gin &amp; Tonic 或 Martini，别用强烈柑橘装饰抢戏</p>
+  </div>
+</details>
+<details class="card" id="s10" data-cat="gin">
+  <summary>
+    <span class="num">10</span>
+    <span class="sm">
+      <span class="nm">伦敦 1 号金酒</span>
+      <span class="en">London No.1 Original Blue Gin</span>
+      <span class="tags"><span class="tag">天然蓝色</span><span class="tag">变色</span><span class="tag">老伦敦干</span></span>
+    </span>
+    <span class="arrow" aria-hidden="true">▶</span>
+  </summary>
+  <div class="meta">
+    <div><span class="k">类型 · 产区</span><span class="v">金酒 ／ 英国 · 伦敦</span></div>
+    <div><span class="k">酒精度</span><span class="v">47%</span></div>
+    <div><span class="k">桶型 · 熟成</span><span class="v">—</span></div>
+  </div>
+  <div class="body">
+    <p>由 Gonzalez Byass 家族在英国蒸馏，最显眼的是天然蓝色（来自栀子花萃取），加汤力水后会从蓝变成淡紫粉。47% 在金酒里偏高，植物配方以杜松、当归、柠檬、橙皮、鸢尾根、甘草、桂皮为主，风格偏老派的浓郁伦敦干。</p>
+    <div class="taste">
+      <div><b>闻香</b>杜松与芫荽、花香</div>
+      <div><b>口感</b>饱满，辛香强</div>
+      <div><b>余韵</b>长、微苦</div>
+    </div>
+    <p class="serve"><b>饮用建议</b>变色本身就是卖点，做 Gin &amp; Tonic 最合适</p>
+  </div>
+</details>
+<details class="card" id="s11" data-cat="other">
+  <summary>
+    <span class="num">11</span>
+    <span class="sm">
+      <span class="nm">Haku 白伏特加</span>
+      <span class="en">Haku Vodka</span>
+      <span class="tags"><span class="tag">米麹</span><span class="tag">柔滑</span><span class="tag">清甜</span></span>
+    </span>
+    <span class="arrow" aria-hidden="true">▶</span>
+  </summary>
+  <div class="meta">
+    <div><span class="k">类型 · 产区</span><span class="v">伏特加 ／ 日本</span></div>
+    <div><span class="k">酒精度</span><span class="v">40%</span></div>
+    <div><span class="k">桶型 · 熟成</span><span class="v">白桦炭过滤</span></div>
+  </div>
+  <div class="body">
+    <p>三得利 2018 年推出，“白”即 Haku。原料是日本产白米，经传统麹菌糖化后发酵，再在铜壶中蒸馏，最后用白桦炭过滤。米麹带来的甜润是它区别于谷物伏特加的关键，入口比多数伏特加更柔。店内这支酒标有损，属库存陈化品，风味不受影响。</p>
+    <div class="taste">
+      <div><b>闻香</b>米香、淡淡甘蔗甜</div>
+      <div><b>口感</b>柔滑，刺激感极低</div>
+      <div><b>余韵</b>干净微甜</div>
+    </div>
+    <p class="serve"><b>饮用建议</b>冰镇纯饮或 Vodka Soda</p>
+  </div>
+</details>
+<details class="card" id="s12" data-cat="other">
+  <summary>
+    <span class="num">12</span>
+    <span class="sm">
+      <span class="nm">人头马 XO</span>
+      <span class="en">Rémy Martin XO Fine Champagne</span>
+      <span class="tags"><span class="tag">特优香槟干邑</span><span class="tag">无花果</span><span class="tag">丝滑</span></span>
+    </span>
+    <span class="arrow" aria-hidden="true">▶</span>
+  </summary>
+  <div class="meta">
+    <div><span class="k">类型 · 产区</span><span class="v">干邑 ／ 法国 · 干邑 特优香槟区</span></div>
+    <div><span class="k">酒精度</span><span class="v">40%</span></div>
+    <div><span class="k">桶型 · 熟成</span><span class="v">法国橡木桶（特隆塞与利穆赞）</span></div>
+  </div>
+  <div class="body">
+    <p>只用大小香槟区的葡萄，XO 由最多 400 种不同年份的生命之水调配，最老的超过 30 年。特优香槟干邑的定位让它的花香与果香比普通干邑更细，是干邑里“优雅”一侧的标准答案。</p>
+    <div class="taste">
+      <div><b>闻香</b>成熟李子、无花果、玫瑰</div>
+      <div><b>口感</b>丝滑，蜂蜜与雪茄盒</div>
+      <div><b>余韵</b>长，可可与皮革</div>
+    </div>
+    <p class="serve"><b>饮用建议</b>室温纯饮，用手掌温杯</p>
+  </div>
+</details>
+<details class="card" id="s13" data-cat="other">
+  <summary>
+    <span class="num">13</span>
+    <span class="sm">
+      <span class="nm">拿破仑至尊干邑</span>
+      <span class="en">Courvoisier XO</span>
+      <span class="tags"><span class="tag">坚果</span><span class="tag">焦糖</span><span class="tag">圆润</span></span>
+    </span>
+    <span class="arrow" aria-hidden="true">▶</span>
+  </summary>
+  <div class="meta">
+    <div><span class="k">类型 · 产区</span><span class="v">干邑 ／ 法国 · 干邑 大小香槟区 + 边缘区</span></div>
+    <div><span class="k">酒精度</span><span class="v">40%</span></div>
+    <div><span class="k">桶型 · 熟成</span><span class="v">法国橡木桶</span></div>
+  </div>
+  <div class="body">
+    <p>Courvoisier 因拿破仑御用供应商的传说得名，XO 以大小香槟区与边缘区原酒调配，在自家桶厂制作的橡木桶中陈年。风格比人头马更偏坚果与焦糖，甜感更明显。</p>
+    <div class="taste">
+      <div><b>闻香</b>太妃、烤杏仁、橙皮</div>
+      <div><b>口感</b>圆润，香草与干果</div>
+      <div><b>余韵</b>中长，甜香料</div>
+    </div>
+    <p class="serve"><b>饮用建议</b>纯饮，或加一块冰</p>
+  </div>
+</details>
+<details class="card" id="s14" data-cat="other">
+  <summary>
+    <span class="num">14</span>
+    <span class="sm">
+      <span class="nm">唐胡里奥白</span>
+      <span class="en">Don Julio Blanco</span>
+      <span class="tags"><span class="tag">100% 蓝韦伯</span><span class="tag">青椒</span><span class="tag">柑橘</span></span>
+    </span>
+    <span class="arrow" aria-hidden="true">▶</span>
+  </summary>
+  <div class="meta">
+    <div><span class="k">类型 · 产区</span><span class="v">龙舌兰 ／ 墨西哥 · 哈利斯科高地</span></div>
+    <div><span class="k">酒精度</span><span class="v">38%</span></div>
+    <div><span class="k">桶型 · 熟成</span><span class="v">不锈钢（不经木桶）</span></div>
+  </div>
+  <div class="body">
+    <p>Don Julio González 1942 年创立，是哈利斯科高地龙舌兰的代表。白标不经木桶，蒸馏后直接装瓶，用 100% 蓝色韦伯龙舌兰、慢烤 72 小时。38% 是墨西哥本土常见装瓶强度，比出口版更保留植物感。</p>
+    <div class="taste">
+      <div><b>闻香</b>熟龙舌兰、青椒、柑橘</div>
+      <div><b>口感</b>清爽微甜，带白胡椒</div>
+      <div><b>余韵</b>干净，带矿物感</div>
+    </div>
+    <p class="serve"><b>饮用建议</b>Margarita 首选；纯饮配盐与青柠</p>
+  </div>
+</details>
+  </div>
+</section>
 <div class="empty" id="empty" role="status">没有匹配的酒款，换个关键词试试。</div>
 
 <footer aria-labelledby="guide-title">
-  <h2 id="guide-title">品鉴指南</h2>
+  <h2 id="guide-title" tabindex="-1">品鉴指南</h2>
   <details>
     <summary>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l1.3 6.6a6.4 6.4 0 1 1-12.6 0L7 3ZM12 17v4m-4 0h8M6 10q3-1.6 6 0t6 0"/></svg>

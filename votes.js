@@ -54,10 +54,10 @@
       const selected = row.mine === choice;
       const label = choice === 1 ? '喜爱' : '不能接受';
       const count = choice === 1 ? row.likes : row.dislikes;
-      button.querySelector('.votes').textContent = count;
+      item.totals[choice === 1 ? 0 : 1].textContent = count;
       button.setAttribute('aria-pressed', String(selected));
       button.setAttribute('aria-label', label + '，' + count + ' 票');
-      button.title = selected ? '再点一次取消' : label;
+      button.title = label + '，' + count + ' 票' + (selected ? '，再点一次取消' : '');
     }
   }
 
@@ -100,10 +100,10 @@
     } catch {
       // An interrupted request could already have reached the database.
       item.choice = null;
+      for (const count of item.totals) count.textContent = '–';
       for (const button of item.buttons) {
-        button.querySelector('.votes').textContent = '–';
         button.setAttribute('aria-pressed', 'false');
-        button.removeAttribute('aria-label');
+        button.setAttribute('aria-label', button.value === '1' ? '喜爱' : '不能接受');
         button.title = '点击重试';
       }
       message('未能确认投票结果，请稍后再试');
@@ -118,11 +118,14 @@
     const tags = card.querySelector('.tags');
     const bottom = document.createElement('span');
     bottom.className = 'card-bottom';
-    const box = template.content.firstElementChild.cloneNode(true);
+    const fragment = template.content.cloneNode(true);
+    const box = fragment.querySelector('.reactions');
+    const totals = fragment.querySelectorAll('.votes');
     box.setAttribute('aria-label', card.querySelector('.nm').textContent + '投票');
     tags.replaceWith(bottom);
     bottom.append(tags, box);
-    const item = {id, box, buttons: box.querySelectorAll('button'), version: 0};
+    card.querySelector('.meta').after(fragment.querySelector('.vote-totals'));
+    const item = {id, box, buttons: box.querySelectorAll('button'), totals, version: 0};
     controls.set(id, item);
     box.addEventListener('click', event => {
       event.preventDefault();
