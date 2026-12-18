@@ -7,11 +7,50 @@
   <meta name="description" content="查看每瓶烈酒的来历与风味，按酒款、酒类、产区或风味查找品鉴笔记和饮用建议。">
   <meta property="og:title" content="烈酒档案">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="archive.css?v=5">
+  <link rel="stylesheet" href="archive.css?v=6">
   <link rel="stylesheet" href="fonts.css">
-  <script defer src="archive.js?v=5"></script>
+  <script defer src="archive.js?v=6"></script>
+  <script defer src="votes.js?v=6"></script>
 </head>
 <body>
+<section class="hero" aria-labelledby="welcome-title">
+  <div class="cover-head">
+    <div class="brand">烈酒档案<span> · </span>Spirits Archive</div>
+    <img class="wordmark" src="maybe.svg" width="256" height="112" alt="Maybe">
+  </div>
+  <div class="cover-body">
+    <img class="tumbler" width="480" height="412" src="tumbler.svg" alt="" fetchpriority="high">
+    <div class="intro">
+      <h1 id="welcome-title"><span>每一瓶的<em>来历与风味</em></span><span>都在这里</span></h1>
+      <p><span>从酒厂的故事与蒸馏工艺，</span><span>读到杯中的香气、口感与余韵。</span></p>
+      <p><span>点开酒款看完整档案，也可以直接搜</span><span>「泥煤」「雪莉」或「花椒」。</span></p>
+      <div class="stats">
+        <div class="stat"><b>75</b><i>在售酒款</i></div>
+        <div class="stat"><b>58</b><i>单一麦芽</i></div>
+        <div class="stat"><b>12</b><i>酒龄区间</i></div>
+        <div class="stat"><b>6</b><i>产区体系</i></div>
+      </div>
+    </div>
+  </div>
+  <a id="explore" href="#catalog">
+    开始探索
+    <svg width="25" height="18" viewBox="0 0 25 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 9h22m-7-6 7 6-7 6"/></svg>
+  </a>
+</section>
+<div id="catalog">
+<template id="vote-controls">
+  <span class="reactions" role="group">
+    <button type="button" value="1" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 5.6a5.25 5.25 0 0 0-7.4 0L12 6.8l-1.2-1.2a5.25 5.25 0 0 0-7.4 7.45L12 21l8.6-7.95a5.25 5.25 0 0 0 0-7.45Z"/></svg>
+      喜爱 <span class="votes">–</span>
+    </button>
+    <button type="button" value="-1" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.8 19A9.6 9.6 0 1 1 21.5 13M7.1 10.3l2.4-1.5m5 0 2.4 1.5m-8.2 6q3.3-3.5 6.6 0"/><path class="tear" d="M19.3 12.8s-1.7 2-1.7 3a1.7 1.7 0 0 0 3.4 0c0-1-1.7-3-1.7-3Z"/></svg>
+      不能接受 <span class="votes">–</span>
+    </button>
+  </span>
+</template>
+<div id="vote-notice" role="status" aria-live="polite"></div>
 <aside id="tools" aria-label="页面工具" hidden>
   <button id="show-tools" type="button" aria-label="显示工具栏" aria-controls="toolbar" aria-expanded="false"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M2.293 7.707a1 1 0 0 1 1.414 0L12 16l8.293-8.293a1 1 0 1 1 1.414 1.414l-8.293 8.293a2 2 0 0 1-2.828 0L2.293 9.121a1 1 0 0 1 0-1.414Z"/></svg></button>
   <div id="toolbar" hidden>
@@ -24,10 +63,10 @@
 </aside>
 <header>
   <div class="head-in">
-    <div class="brandline">
+    <a class="brandline" href="./" aria-label="返回烈酒档案首页" title="返回首页">
       <div class="brand">烈酒档案<span> · </span>Spirits Archive</div>
       <img class="wordmark" src="maybe.svg" width="256" height="112" alt="Maybe">
-    </div>
+    </a>
     <div class="searchrow"><input id="q" aria-label="搜索酒款、产区或风味" type="search" placeholder="搜索酒款、产区或风味，如 泥煤 / 斯佩塞 / 雪莉" autocomplete="off"></div>
     <div class="chips" id="chips" role="group" aria-label="酒类">
       <button class="chip" data-cat="all" aria-pressed="true">全部 75</button>
@@ -41,16 +80,6 @@
 </header>
 <main class="wrap">
 
-<section class="hero">
-  <h1>每一瓶的<em>来历与风味</em><br>都在这里</h1>
-  <p>从酒厂历史、原料与蒸馏工艺，到闻香、口感与余韵，再到怎么喝最好。点开任意一款即可展开完整档案；也可以直接用上面的搜索框找风味——输入「泥煤」「雪莉」「花椒」都能命中。</p>
-  <div class="stats">
-    <div class="stat"><b>75</b><i>在售酒款</i></div>
-    <div class="stat"><b>58</b><i>单一麦芽</i></div>
-    <div class="stat"><b>12</b><i>酒龄区间</i></div>
-    <div class="stat"><b>6</b><i>产区体系</i></div>
-  </div>
-</section>
 <section class="group" data-age="无年份">
   <h2 class="group-h">
     <button type="button" class="group-toggle" aria-expanded="true" aria-controls="age-nas">
@@ -2013,9 +2042,23 @@
 </section>
 <div class="empty" id="empty" role="status">没有匹配的酒款，换个关键词试试。</div>
 
-<footer>
-  <b>关于品鉴</b>　闻香、口感、余韵为专业品饮笔记，个体差异属正常；建议倒杯后静置 2–3 分钟再闻，香气层次会更清楚。<br>
-  <b>关于酒龄</b>　未标年份的酒款（金酒、伏特加、干邑、龙舌兰及部分无年份威士忌）不代表没有陈年，干邑与龙舌兰按法规不作年份标注，调和类则以配方而非单一年份定义风格。
+<footer aria-labelledby="guide-title">
+  <h2 id="guide-title">品鉴指南</h2>
+  <details>
+    <summary>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l1.3 6.6a6.4 6.4 0 1 1-12.6 0L7 3ZM12 17v4m-4 0h8M6 10q3-1.6 6 0t6 0"/></svg>
+      闻香、口感和余韵，怎么分辨？
+    </summary>
+    <p>倒入杯中，静置 2–3 分钟，再轻轻闻香。入口时留意酒液的质感和味道，咽下后仍停留在口中的风味就是余韵。每个人的感受各有不同，品鉴笔记可作参考。</p>
+  </details>
+  <details>
+    <summary>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14M5 21h14M7 3v3c0 3 2 4 5 6-3 2-5 3-5 6v3M17 3v3c0 3-2 4-5 6 3 2 5 3 5 6v3M8 8h8m-8 10h8"/></svg>
+      没有标注年份，就没有陈年吗？
+    </summary>
+    <p>酒标没写年份，也可能经过陈年。酒单里，NAS 表示未标注具体酒龄。遇到无年份威士忌、干邑或龙舌兰酒时，可以点开档案，看看「桶型 · 熟成」里记录的线索。</p>
+  </details>
+  <a class="back-home" href="./">返回首页</a>
 </footer>
 </main>
 <div class="loria-area">
@@ -2028,6 +2071,7 @@
            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 4 4-4 4"/></svg>
     </button>
   </div>
+</div>
 </div>
 </body>
 </html>

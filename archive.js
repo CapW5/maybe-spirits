@@ -63,11 +63,43 @@
     });
   }
 
+  const explore = document.querySelector('#explore');
+  const brand = document.querySelector('.brandline');
+  const isDeepLink = () => /^#s\d{2}$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+
+  function showCatalog(visible) {
+    document.body.classList.toggle('exploring', visible);
+    if (!visible && document.documentElement.classList.contains('with-tools')) {
+      document.querySelector('#hide-tools').click();
+    }
+    window.scrollTo({top: 0, behavior: 'instant'});
+    (visible ? brand : explore).focus({preventScroll: true});
+    document.dispatchEvent(new Event('catalogchange'));
+  }
+  explore.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.pushState({catalog: true}, '');
+    showCatalog(true);
+  });
+  for (const link of [brand, document.querySelector('.back-home')]) {
+    link.addEventListener('click', event => {
+      if (!history.state?.catalog || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.back();
+    });
+  }
+  window.addEventListener('popstate', () => {
+    showCatalog(Boolean(history.state?.catalog || isDeepLink() || location.hash === '#catalog'));
+  });
+  if (location.hash === '#catalog' || isDeepLink()) document.body.classList.add('exploring');
+
   function openById() {
     const id = location.hash.slice(1);
     if (!/^s\d{2}$/.test(id)) return;
     const card = document.getElementById(id);
     if (!card) return;
+    if (!document.body.classList.contains('exploring')) showCatalog(true);
     if (card.hidden) {
       search.value = '';
       chips[0].click();
@@ -220,6 +252,7 @@
     render(false);
     fitViewport();
     window.addEventListener('resize', fitViewport);
+    document.addEventListener('catalogchange', fitViewport);
     if (window.visualViewport) {
       visualViewport.addEventListener('resize', fitViewport);
       visualViewport.addEventListener('scroll', fitViewport);

@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 412" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="rim">
+      <stop stop-color="#b28144"/><stop offset=".08" stop-color="#fff2bf"/>
+      <stop offset=".25" stop-color="#d8aa68"/><stop offset=".46" stop-color="#85562e"/>
+      <stop offset=".65" stop-color="#fff1bd"/><stop offset=".86" stop-color="#b17b39"/><stop offset="1" stop-color="#ffeca7"/>
+    </linearGradient>
+    <linearGradient id="glass">
+      <stop stop-color="#ebb875" stop-opacity=".55"/><stop offset=".03" stop-color="#251813" stop-opacity=".35"/>
+      <stop offset=".09" stop-color="#b78b4e" stop-opacity=".35"/><stop offset=".2" stop-color="#553b27" stop-opacity=".2"/>
+      <stop offset=".47" stop-color="#301c11" stop-opacity=".16"/><stop offset=".75" stop-color="#b68951" stop-opacity=".23"/>
+      <stop offset=".91" stop-color="#23150d" stop-opacity=".4"/><stop offset="1" stop-color="#ffd483" stop-opacity=".53"/>
+    </linearGradient>
+    <linearGradient id="spirit">
+      <stop stop-color="#ffbd4e"/><stop offset=".05" stop-color="#81320a"/><stop offset=".13" stop-color="#431602"/>
+      <stop offset=".26" stop-color="#a14d0c"/><stop offset=".47" stop-color="#e68813"/><stop offset=".65" stop-color="#a43d03"/>
+      <stop offset=".84" stop-color="#491504"/><stop offset=".94" stop-color="#ac4e06"/><stop offset="1" stop-color="#ffbc4b"/>
+    </linearGradient>
+    <radialGradient id="light" cy=".82" r=".57">
+      <stop stop-color="#ffe987"/><stop offset=".42" stop-color="#ffaf1f" stop-opacity=".85"/><stop offset="1" stop-color="#de580b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="peel" x2=".95" y2=".32">
+      <stop stop-color="#682505"/><stop offset=".37" stop-color="#de650d"/>
+      <stop offset=".62" stop-color="#ffd177"/><stop offset=".8" stop-color="#e77913"/><stop offset="1" stop-color="#852607"/>
+    </linearGradient>
+    <linearGradient id="frost" x1=".25" y1="0" x2=".62" y2="1">
+      <stop stop-color="#f5dda8"/><stop offset=".11" stop-color="#866344"/><stop offset=".32" stop-color="#312119"/>
+      <stop offset=".49" stop-color="#97744d"/><stop offset=".65" stop-color="#dc8d25"/><stop offset=".86" stop-color="#73300c"/><stop offset="1" stop-color="#f3a434"/>
+    </linearGradient>
+    <linearGradient id="facet" x1="0" y1=".8" x2=".92" y2="0">
+      <stop stop-color="#fff1c3" stop-opacity=".75"/><stop offset=".23" stop-color="#a16d37" stop-opacity=".35"/>
+      <stop offset=".45" stop-color="#150d0a" stop-opacity=".75"/><stop offset=".8" stop-color="#f9cb77" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ffe4ab"/>
+    </linearGradient>
+    <pattern id="hatch" width="3.3" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(26)">
+      <path d="M1 0V7" stroke="#ffdfa0" stroke-width=".72"/>
+    </pattern>
+    <pattern id="pores" width="9" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+      <path d="M1 2h.5m3 4h1m1-5h.1" stroke="#632403" stroke-width="1.6"/>
+      <path d="M1 3h.6m3 4h1m1-5h.1" stroke="#ffe390"/>
+    </pattern>
+    <path id="star" d="M2-19Q1-2 15 0Q0 1-2 19Q-1 2-15 0Q0-1 2-19" fill="#ffdf94"/>
+    <path id="bowl" d="M76 88C76 23 392 23 392 88L374 319C369 381 99 381 94 319Z"/>
+    <path id="drink" d="M93 178C93 123 375 123 375 178L365 288C359 343 109 343 103 288Z"/>
+    <!-- Two chamfered faces of an ice block -->
+    <g id="ice">
+      <path fill="url(#frost)" stroke="#fbe6ab" stroke-width="1.7" d="M6 28Q7 20 16 18L74 2Q83-1 92 4L129 25Q136 28 135 37L129 111Q129 118 121 122L67 148Q61 151 54 147L8 118Q2 114 2 105Z"/>
+      <path fill="#fce6b3" opacity=".24" d="M10 22L83 2 131 29 61 53Z"/>
+      <path fill="url(#facet)" d="M62 52L135 30 128 116 65 148Z"/>
+      <path fill="#251913" opacity=".65" d="M16 24L78 7 114 27 76 21 48 33 57 40Z"/>
+      <path fill="#ffdf95" opacity=".56" d="M8 28L18 53 47 84 17 66 5 110ZM65 55L127 36 76 68 71 93ZM78 127L123 74 123 112Z"/>
+      <path fill="url(#hatch)" opacity=".72" d="M14 31L56 56 59 124 39 89 30 55ZM81 58L133 33 131 57 121 43ZM28 23L81 6 55 27Z"/>
+      <path stroke="#fff2c7" stroke-width="2.4" d="M7 28Q9 22 14 21M15 30L54 51Q60 54 68 51L97 42M106 39L128 32M60 56L63 91M12 40L9 75M83 6L99 15"/>
+      <path stroke="#ffe2a1" stroke-width=".92" d="M21 20L65 9M37 28L72 16 93 21M30 33L55 46 84 38M12 35L52 58 56 105M54 140L12 112 8 97M64 94L65 143 113 120M68 99L69 60 131 36 125 93M41 96L23 77 24 57 14 48M94 98L117 77 114 60 126 42M118 78L126 70M102 90L86 120 69 128M54 71L45 79 39 79 27 95M45 79L44 85 55 100"/>
+      <path fill="#fff2c7" d="M14 23L47 15 26 24 21 28ZM74 9L83 6 109 24ZM73 54L88 50 75 57 72 70ZM28 40L51 54 53 72 48 56ZM93 112L110 96 105 105ZM122 39L131 35 127 61Z"/>
+      <g stroke="#fff1c9" opacity=".83">
+        <circle cx="26" cy="56" r="2.1"/><circle cx="34" cy="67" r="1"/><circle cx="78" cy="80" r="1.6"/>
+        <circle cx="83" cy="86" r="1"/><circle cx="97" cy="68" r="3.1"/><circle cx="102" cy="59" r=".9"/>
+        <path d="M32 60h.1M22 45h.1M79 74h.1M103 65h.1M99 78h.1M23 92h.1" stroke-width="2.2"/>
+      </g>
+    </g>
+    <!-- A single cut. The outer cuts are foreshortened around the glass. -->
+    <g id="cut" stroke-linejoin="round">
+      <path fill="url(#facet)" stroke="#ffda85" stroke-width=".95" d="M-24-41L0-96 24-41 0 0Z"/>
+      <path fill="#ffd573" opacity=".58" d="M0-96L-2-41H-24ZM0 0L19-38 4-34Z"/>
+      <path fill="#2d1104" opacity=".73" d="M-20-37L0-2 -6-27ZM1-90L4-42 20-47Z"/>
+      <path fill="url(#hatch)" d="M-23-40L0-93 -10-32 0 0Z"/>
+      <path stroke="#fff0b5" stroke-width="1.4" d="M-20-40L-4-78M-16-30L-1-3M2-31L16-37M0-94L20-48"/>
+      <path stroke="#ffda81" stroke-width=".75" d="M-24-41L0-32 24-41M0-90V-34M-22-47L-24-96 -11-71M24-94L11-70M-23-39L-22-9 -7-5M5-6L21-9 23-36"/>
+      <path fill="#ffdf94" d="M-23-40L-20-91 -14-70ZM24-40L9-8 22-12Z"/>
+      <path fill="#602405" d="M-21-12L-22-33 -9-8Z"/>
+      <path fill="#fff0ab" d="M-19-34L-15-14 -11-11ZM-1-81L-8-44 -2-37Z"/>
+    </g>
+  </defs>
+
+  <!-- Reflected light on the bar -->
+  <ellipse fill="#090604" opacity=".56" cx="237" cy="353" rx="187" ry="22"/>
+  <g stroke="url(#rim)" opacity=".62">
+    <path d="M32 352H113M52 358H174M82 362H121M140 365H345M308 359H420M370 354H452M342 364H404M172 369H255M226 373H307M112 373H154"/>
+    <path stroke-width="2" d="M69 355H128M101 367H194M313 369H359M318 355H397M186 377H231"/>
+    <path opacity=".54" d="M24 357H48M94 376H124M163 382H264M198 387H242M261 378H312M294 374H333M386 368H439"/>
+  </g>
+  <use href="#bowl" fill="url(#glass)" stroke="url(#rim)" stroke-width="2"/>
+  <path stroke="#d6a967" d="M80 90L98 314C100 363 362 374 370 316L388 89M86 87L105 283M382 85L365 285"/>
+  <path fill="url(#hatch)" opacity=".56" d="M79 87L98 108 118 315 98 305ZM352 103L388 86 369 300 348 280Z"/>
+  <path stroke="url(#rim)" stroke-width="1.6" d="M80 90C80 29 388 29 388 90M87 91C87 38 381 38 381 91"/>
+  <path fill="#fff1bb" d="M94 66C142 36 256 35 297 45 226 38 135 48 94 66ZM308 51Q366 56 382 79 363 61 308 51"/>
+  <path fill="url(#facet)" d="M96 295C119 344 351 344 372 295L370 322C359 376 111 376 98 322Z"/>
+  <use href="#drink" fill="url(#spirit)" stroke="#eca94f" stroke-width="2.5"/>
+  <use href="#drink" fill="url(#light)"/>
+  <ellipse cx="234" cy="178" rx="141" ry="42" fill="#b3570a" stroke="#f4b74b" stroke-width="2"/>
+  <ellipse cx="234" cy="179" rx="137" ry="37" fill="url(#light)" stroke="#ffc053"/>
+  <path fill="#441508" opacity=".63" d="M95 184L110 208 145 217 163 267 205 279 223 243 249 260 284 214 349 204 373 182Q278 250 95 184"/>
+  <use href="#ice" transform="translate(259 65) rotate(13) scale(.89)"/>
+  <use href="#ice" transform="translate(111 118) rotate(-14) scale(1.06)"/>
+  <path fill="url(#spirit)" opacity=".38" d="M94 184C113 232 358 232 374 182L364 290Q239 354 103 288Z"/>
+  <path fill="#ffd064" opacity=".6" d="M96 185Q141 221 197 212L168 201 203 211 216 205 261 212 314 199 297 210 359 192Q249 246 96 185"/>
+  <g stroke="#ffdb81" stroke-width="1.4">
+    <path d="M98 187Q115 207 176 215M119 190L143 195 152 202 186 205M209 212L231 215 251 210 271 213 314 204M256 219Q332 216 364 192M338 190Q364 188 372 175M98 175Q100 164 118 160"/>
+    <path d="M121 209L163 220M183 222Q221 227 265 223M299 217L327 212M331 207L355 198"/>
+    <circle cx="126" cy="181" r="3"/><circle cx="119" cy="181" r="1.5"/><circle cx="271" cy="207" r="2"/>
+  </g>
+  <path fill="url(#hatch)" opacity=".45" d="M95 189L157 219 143 302 102 280ZM284 224L375 187 357 287 301 312Z"/>
+  <g>
+    <use href="#cut" transform="translate(114 313) skewY(30) scale(.4 .95)"/>
+    <use href="#cut" transform="translate(138 324) skewY(19) scale(.61 .97)"/>
+    <use href="#cut" transform="translate(171 334) skewY(11) scale(.79 1)"/>
+    <use href="#cut" transform="translate(212 339) skewY(3) scale(.93 1)"/>
+    <use href="#cut" transform="translate(256 339) skewY(-3) scale(.93 1)"/>
+    <use href="#cut" transform="translate(297 334) skewY(-11) scale(.79 1)"/>
+    <use href="#cut" transform="translate(330 324) skewY(-19) scale(.61 .97)"/>
+    <use href="#cut" transform="translate(354 313) skewY(-30) scale(.4 .95)"/>
+  </g>
+  <path stroke="#edb563" d="M96 300C113 354 355 354 372 300M99 307C116 358 354 358 369 307M105 323C143 367 326 365 363 323"/>
+  <path fill="#fff1c7" d="M101 313C116 336 175 345 222 347 156 347 106 333 101 313M269 347Q347 339 365 320 351 342 269 347M201 360L264 358 255 362Z"/>
+  <path fill="#ffe8a5" opacity=".55" d="M113 106L123 112 142 282 128 257ZM322 124L341 117 330 247 316 220ZM372 104L380 97 364 287 358 282Z"/>
+  <g stroke="#ffe9b1">
+    <path stroke-width="2.4" d="M83 103L89 172M90 183L94 230M101 110L111 206M387 103L381 177M373 244L368 300M121 132L127 187"/>
+    <path d="M87 111L92 166M96 111L104 235M111 121L116 172M134 135L139 192M347 120L339 220M353 122L349 170M378 115L367 239M376 225L373 267"/>
+  </g>
+  <!-- The near lip crosses both cubes -->
+  <path d="M76 87C76 151 392 151 392 87L383 87C380 140 91 140 85 87Z" fill="#3b2817" fill-opacity=".68" stroke="url(#rim)" stroke-width="1.65"/>
+  <path stroke="#fff1c4" stroke-width="2.4" d="M79 83C73 105 125 124 184 130M246 134Q310 133 344 121M355 117Q390 106 389 87"/>
+  <path stroke="#ffe5a1" d="M92 102Q113 118 177 125M211 127H256M273 126Q336 123 360 108"/>
+
+  <!-- Twisted orange zest straddling the rim -->
+  <path fill="url(#peel)" stroke="#ffc05b" stroke-width="1.4" d="M296 93Q312 57 332 33C354 4 394 22 400 65L409 129 378 149C368 123 386 42 351 52Q330 58 315 108Z"/>
+  <path fill="url(#pores)" opacity=".7" d="M296 93Q312 57 332 33C354 4 394 22 400 65L409 129 378 149C368 123 386 42 351 52Q330 58 315 108Z"/>
+  <path fill="#5d2008" stroke="#ffbe60" d="M296 93Q326 20 353 31 372 32 380 80 369 53 354 55 333 60 315 108Z"/>
+  <path fill="url(#hatch)" d="M298 93Q330 19 355 33L366 52Q338 43 315 106Z"/>
+  <path fill="#ffdf8d" d="M297 93Q323 22 356 31C332 28 315 56 301 94L315 106ZM338 29Q372 5 392 46 373 13 338 29M374 75Q380 101 377 144L408 128 378 152Q373 134 374 75"/>
+  <path stroke="#ffd481" d="M377 48Q391 66 387 124M383 44Q393 58 394 99M381 136L404 122"/>
+  <use href="#star" transform="translate(77 88) scale(1.05)"/>
+  <use href="#star" transform="translate(49 124) scale(.47)"/>
+  <use href="#star" transform="translate(368 290) scale(.82)"/>
+  <use href="#star" transform="translate(414 254) scale(.49)"/>
+</svg>
