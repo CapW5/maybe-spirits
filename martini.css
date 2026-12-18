@@ -1,8 +1,8 @@
 /* Small brass-rimmed coupe and frosted menu above the reading area. */
 .martini-stage {
   position:fixed; z-index:22; pointer-events:none; overflow:hidden;
-  inset:calc(env(safe-area-inset-top,0px) + 6px) calc(env(safe-area-inset-right,0px) + 6px)
-    calc(env(safe-area-inset-bottom,0px) + 6px) calc(env(safe-area-inset-left,0px) + 6px);
+  inset:calc(env(safe-area-inset-top,0px) + 6px) env(safe-area-inset-right,0px)
+    calc(env(safe-area-inset-bottom,0px) + 6px) env(safe-area-inset-left,0px);
 }
 .martini-stage button, .martini-stage a {
   margin:0; padding:0; display:grid; place-items:center; text-decoration:none;
@@ -25,6 +25,13 @@
 }
 #martini-trigger.moving { cursor:grabbing; opacity:.92 }
 #martini-trigger svg { width:36px; height:36px; transform-origin:50% 86% }
+#martini-trigger.tucked {
+  border-color:#d8b47594; box-shadow:0 2px 7px #0005, inset 0 1px 4px #ffe5ad1f;
+  background:linear-gradient(150deg,#503b24e8,#20160eef 65%);
+}
+#martini-trigger.tucked[data-edge=left] { border-radius:0 16px 16px 0; border-left-color:transparent }
+#martini-trigger.tucked[data-edge=right] { border-radius:16px 0 0 16px; border-right-color:transparent }
+#martini-trigger.tucked svg { width:22px; height:22px }
 #martini-actions {
   position:absolute; top:0; left:0; display:grid; gap:8px; width:max-content; pointer-events:auto;
 }
@@ -69,6 +76,10 @@
   100% { opacity:0; transform:translateY(12px) scale(1.14) }
 }
 @media (prefers-reduced-motion:no-preference) {
+  #martini-trigger.glide:not(.moving) {
+    transition:left .22s cubic-bezier(.2,.7,.2,1), width .22s ease-out, border-radius .22s ease-out;
+  }
+  #martini-trigger.glide:not(.moving) svg { transition:width .18s ease-out, height .18s ease-out }
   #martini-trigger[aria-expanded=true] svg { animation:martini-toast .55s ease-out }
   #martini-actions:not([hidden]) { animation:martini-bloom .25s .06s ease-out backwards }
   #martini-trigger[aria-expanded=true] + .martini-snow { display:block }

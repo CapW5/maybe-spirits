@@ -7,7 +7,7 @@
   stage.className = 'martini-stage';
   stage.innerHTML = `
     <button id="martini-trigger" type="button" aria-expanded="false" aria-controls="martini-actions"
-      aria-label="酒杯菜单，轻触展开，拖动可换位置" title="酒杯菜单 · 可拖动">
+      aria-label="酒杯菜单，轻触展开，拖动可换边" title="酒杯菜单 · 拖动可换边">
       <svg viewBox="0 0 40 40" aria-hidden="true">
         <defs>
           <linearGradient id="martini-amber" x2=".7" y2="1">
@@ -56,10 +56,13 @@
   const snow = stage.querySelector('.martini-snow');
   const key = 'maybe.martini.position';
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  let saved, drag, moved = false;
+  let saved, drag, idleTimer, moved = false;
   try {
     const p = JSON.parse(localStorage.getItem(key));
-    if (p && Number.isFinite(p.x) && Number.isFinite(p.y)) saved = p;
+    if (p && Number.isFinite(p.x) && Number.isFinite(p.y)) {
+      // Snap positions saved by the free-floating version to the nearer edge.
+      saved = {x:p.x < .5 ? 0 : 1, y:clamp(p.y, 0, 1)};
+    }
   } catch { /* The web view may have disabled storage. */ }
 
   // Keep the glass below the sticky search bar and above the on-screen keyboard.
@@ -82,12 +85,20 @@
   function place(point) {
     if (!stage.clientHeight) return;
     const {area, left, top, right, bottom, viewTop} = bounds();
-    const size = trigger.offsetWidth;
+    // Height stays fixed while the circle folds into a narrow edge tab.
+    const size = trigger.offsetHeight;
     const width = right - left - size, height = bottom - top - size;
-    const x = clamp(point ? point.x : saved ? left + saved.x * width : right - size - 10, left, right - size);
+    const tucked = trigger.classList.contains('tucked');
+    const onLeft = saved?.x === 0;
+    const buttonWidth = tucked ? 26 : size;
+    const inset = tucked ? 0 : 8;
+    const edgeX = onLeft ? left + inset : right - buttonWidth - inset;
+    const x = point ? clamp(point.x, left, right - size) : edgeX;
     const y = clamp(point ? point.y : saved ? top + saved.y * height : bottom - size - 52, top, bottom - size);
+    trigger.dataset.edge = onLeft ? 'left' : 'right';
+    trigger.style.width = buttonWidth + 'px';
     position(trigger, x, y, area);
-    if (point) return {x:(x - left) / Math.max(width, 1), y:(y - top) / Math.max(height, 1)};
+    if (point) return {x:x - left < width / 2 ? 0 : 1, y:(y - top) / Math.max(height, 1)};
     if (actions.hidden) return;
 
     position(snow, x + size / 2 - 72, y + size / 2 - 72, area);
@@ -108,11 +119,29 @@
     }
   }
 
+  // Older embedded browsers may reject :focus-visible in matches().
+  const hasKeyboardFocus = () => CSS.supports('selector(:focus-visible)') && trigger.matches(':focus-visible');
+  function tuckLater() {
+    clearTimeout(idleTimer);
+    if (drag || !actions.hidden || !document.body.classList.contains('exploring')) return;
+    idleTimer = setTimeout(() => {
+      if (drag || !actions.hidden || hasKeyboardFocus()) return;
+      trigger.classList.add('glide', 'tucked');
+      place();
+    }, 2000);
+  }
   function expand(open) {
+    clearTimeout(idleTimer);
+    trigger.classList.remove('tucked');
     trigger.setAttribute('aria-expanded', String(open));
     actions.hidden = !open;
-    if (open) place();
+    place();
+    if (!open) tuckLater();
   }
+  trigger.addEventListener('focus', () => {
+    if (!drag && hasKeyboardFocus() && actions.hidden) expand(false);
+  });
+  trigger.addEventListener('blur', tuckLater);
   trigger.addEventListener('click', e => {
     if (!moved || !e.detail) expand(actions.hidden);
   });
@@ -142,18 +171,26 @@
     try { localStorage.setItem(key, JSON.stringify(saved)); } catch {}
   }
   trigger.addEventListener('keydown', e => {
-    const delta = {ArrowUp:[0,-20], ArrowDown:[0,20], ArrowLeft:[-20,0], ArrowRight:[20,0]}[e.key];
-    if (!delta || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key) ||
+        e.altKey || e.metaKey || e.ctrlKey || drag) return;
     e.preventDefault();
     expand(false);
-    const box = trigger.getBoundingClientRect();
-    remember(place({x:box.left + delta[0], y:box.top + delta[1]}));
+    const {top,bottom} = bounds();
+    const height = Math.max(1, bottom - top - trigger.offsetHeight);
+    const dy = e.key === 'ArrowUp' ? -20 : e.key === 'ArrowDown' ? 20 : 0;
+    const y = (trigger.getBoundingClientRect().top + dy - top) / height;
+    const x = e.key === 'ArrowLeft' ? 0 : e.key === 'ArrowRight' ? 1 : saved?.x ?? 1;
+    remember({x, y:clamp(y, 0, 1)});
+    trigger.classList.add('glide');
+    place();
   });
   trigger.addEventListener('pointerdown', e => {
     if (e.button !== 0 || !e.isPrimary || drag) return;
+    clearTimeout(idleTimer);
     moved = false;
     trigger.setPointerCapture(e.pointerId);
-    drag = {id:e.pointerId, x:e.clientX, y:e.clientY, box:trigger.getBoundingClientRect()};
+    const box = trigger.getBoundingClientRect();
+    drag = {id:e.pointerId, x:e.clientX, y:e.clientY, left:box.left + (box.width - box.height) / 2, top:box.top};
   });
   trigger.addEventListener('pointermove', e => {
     if (!drag || drag.id !== e.pointerId) return;
@@ -161,25 +198,28 @@
     if (!moved) {
       if (Math.hypot(dx, dy) < 6) return;
       moved = true;
-      expand(false);
       trigger.classList.add('moving');
+      expand(false);
     }
-    drag.point = place({x:drag.box.left + dx, y:drag.box.top + dy});
+    drag.point = place({x:drag.left + dx, y:drag.top + dy});
   });
   function release(e) {
     if (!drag || drag.id !== e.pointerId) return;
     if (drag.point && e.type === 'pointerup') remember(drag.point);
     drag = null;
+    if (moved) trigger.classList.add('glide');
     trigger.classList.remove('moving');
     place();
+    tuckLater();
   }
   for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) trigger.addEventListener(event, release);
 
   function fit() { if (!drag) place(); }
-  document.addEventListener('catalogchange', () => { expand(false); fit(); });
+  document.addEventListener('catalogchange', () => expand(false));
   window.addEventListener('resize', fit);
   window.visualViewport?.addEventListener('resize', fit);
   window.visualViewport?.addEventListener('scroll', fit);
   if (window.ResizeObserver) new ResizeObserver(fit).observe(header);
   fit();
+  tuckLater();
 })();
