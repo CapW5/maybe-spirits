@@ -7,9 +7,9 @@
   <meta name="description" content="查看每瓶烈酒的来历与风味，按酒款、酒类、产区或风味查找品鉴笔记和饮用建议。">
   <meta property="og:title" content="烈酒档案">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="archive.css">
+  <link rel="stylesheet" href="archive.css?v=4">
   <link rel="stylesheet" href="fonts.css">
-  <script defer src="archive.js"></script>
+  <script defer src="archive.js?v=4"></script>
 </head>
 <body>
 <aside id="tools" aria-label="页面工具" hidden>
@@ -2018,11 +2018,16 @@
   <b>关于酒龄</b>　未标年份的酒款（金酒、伏特加、干邑、龙舌兰及部分无年份威士忌）不代表没有陈年，干邑与龙舌兰按法规不作年份标注，调和类则以配方而非单一年份定义风格。
 </footer>
 </main>
-<a class="loria-link" href="https://api.hyaloria.cn/" target="_blank" rel="noopener noreferrer" aria-label="Loria酱（在新标签页打开）">
-  Loria酱
-  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M4 12 12 4M4.5 4H12v7.5"/>
-  </svg>
-</a>
+<div class="loria-area">
+  <div class="loria-float">
+    <a id="loria" class="loria-link" href="https://api.hyaloria.cn/" target="_blank" rel="noopener noreferrer"
+       draggable="false" aria-label="Loria酱（在新标签页打开）" title="点击打开，拖动可移动到侧边">Loria酱</a>
+    <button class="loria-toggle" type="button" aria-controls="loria" aria-expanded="true"
+            aria-label="将 Loria酱 收到侧边" title="收到侧边" hidden>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+           stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 4 4-4 4"/></svg>
+    </button>
+  </div>
+</div>
 </body>
 </html>
