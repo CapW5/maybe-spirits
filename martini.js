@@ -203,6 +203,11 @@
     }
     drag.point = place({x:drag.left + dx, y:drag.top + dy});
   });
+  // A fast drag can otherwise start a browser fling that consumes the next tap.
+  trigger.addEventListener('touchmove', e => {
+    if (moved && e.cancelable) e.preventDefault();
+  }, {passive:false});
+
   function release(e) {
     if (!drag || drag.id !== e.pointerId) return;
     if (drag.point && e.type === 'pointerup') remember(drag.point);
