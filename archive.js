@@ -220,6 +220,8 @@
     const group = groups.find(item => item.panel.contains(card));
     setExpanded(group, true);
     card.open = true;
+    // A late native fragment scroll must leave the sticky toolbar clear too.
+    card.style.scrollMarginTop = (header.getBoundingClientRect().bottom + 12) + 'px';
     requestAnimationFrame(() => jumpTo(card.querySelector('summary')));
   }
   window.addEventListener('hashchange', openById);
