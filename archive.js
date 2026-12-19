@@ -223,9 +223,9 @@
     requestAnimationFrame(() => jumpTo(card.querySelector('summary')));
   }
   window.addEventListener('hashchange', openById);
-  // Correct the browser's initial fragment jump after the sticky header has its final height.
-  if (location.hash) {
-    window.addEventListener('load', () => document.fonts.ready.then(openById), {once: true});
+  // Shared cards should open even while the optional menu fonts are in flight.
+  if (isDeepLink()) {
+    openById();
   }
 
   // Desktop sharing controls.
